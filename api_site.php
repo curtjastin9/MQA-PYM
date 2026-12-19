@@ -67,14 +67,14 @@ $hm  = static function ($t) { return ($t === null || $t === '') ? null : substr(
    "First name + last initial" unless SITE_SERVERS_NAME_MODE=full is set.
 
    !! Edit the SQL in $SERVERS_SQL to match the attendance system's own table/column names.
-   It must return: id, first_name, last_name, role (optional), slot_id.
+   It must return: id, first_name, last_name, role (optional), is_leader (1/0), slot_id.
    ===================================================================================== */
 if (($_GET['action'] ?? '') === 'site_servers') {
     $nameMode = strtolower((string)(getenv('SITE_SERVERS_NAME_MODE') ?: 'short'));
-    $SERVERS_SQL = "SELECT m.id, m.first_name, m.last_name, m.role, m.slot_id
+    $SERVERS_SQL = "SELECT m.id, m.first_name, m.last_name, m.role, m.is_leader, m.slot_id
                     FROM members m
                     WHERE m.slot_id IS NOT NULL AND COALESCE(m.is_active, 1) = 1
-                    ORDER BY m.first_name ASC, m.last_name ASC";
+                    ORDER BY m.is_leader DESC, m.first_name ASC, m.last_name ASC";
 
     $slots = [];
     try {
@@ -97,16 +97,20 @@ if (($_GET['action'] ?? '') === 'site_servers') {
                 : $first . ' ' . (function_exists('mb_substr') ? mb_substr($last, 0, 1) : substr($last, 0, 1)) . '.';
             $bySlot[(int)$r['slot_id']][] = [
                 'id' => (int)$r['id'], 'name' => $cut($nm, 80), 'role' => $cut($r['role'] ?? '', 40),
+                'leader' => !empty($r['is_leader']),
             ];
         }
     } catch (Throwable $e) { error_log('PYM site servers (members): ' . $e->getMessage()); }
 
-    $out = [];
+    $out = []; $schedule = [];
     foreach ($slots as $s) {
         $next = null;
         for ($i = 0; $i < 60; $i++) {
             $ts = strtotime("$today +$i day"); $d = date('Y-m-d', $ts);
-            if ((int)date('w', $ts) === (int)$s['dow'] && !isset($skip[(int)$s['id'] . '|' . $d])) { $next = $d; break; }
+            if ((int)date('w', $ts) === (int)$s['dow'] && !isset($skip[(int)$s['id'] . '|' . $d])) {
+                if ($next === null) $next = $d;
+                if ($i < 15) $schedule[] = ['date' => $d, 'slot_id' => (int)$s['id'], 'time' => $hm($s['slot_time'])];
+            }
         }
         $out[] = [
             'id' => (int)$s['id'], 'name' => $cut($s['name'], 120), 'dow' => (int)$s['dow'],
@@ -114,7 +118,7 @@ if (($_GET['action'] ?? '') === 'site_servers') {
         ];
     }
     header('Cache-Control: public, max-age=30, s-maxage=60, stale-while-revalidate=300');
-    site_respond(true, '', ['today' => $today, 'slots' => $out]);
+    site_respond(true, '', ['today' => $today, 'slots' => $out, 'schedule' => $schedule]);
 }
 
 

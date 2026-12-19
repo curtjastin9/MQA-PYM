@@ -102,7 +102,7 @@ button{cursor:pointer;border:0;background:none}
 .ev-btn[aria-expanded=true] .chev{transform:rotate(90deg)}
 .ev-more{display:none;padding:0 0 14px 74px;font-size:13.5px;color:#33466A;line-height:1.8}
 .ev-more.open{display:block}
-.ev-more div{display:flex;align-items:center;gap:8px}
+.ev-more > div:not(.ev-people){display:flex;align-items:center;gap:8px}
 .ev-more .ic{color:var(--blue);font-size:15px}
 .chip{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;background:var(--soft);border-radius:99px;padding:3px 11px;color:#33466A}
 .state{padding:26px 8px 30px;text-align:center;color:var(--muted);font-size:14.5px}
@@ -165,6 +165,28 @@ button{cursor:pointer;border:0;background:none}
 .srv .txt{min-width:0}
 .none{font-size:14px;color:var(--muted);padding:6px 2px 4px}
 .sv-note{max-width:1500px;margin:14px auto 0;padding:0 clamp(16px,3.4vw,56px);font-size:13px;color:var(--muted);text-align:center}
+
+
+.wk{display:inline-flex;background:var(--soft);border-radius:99px;padding:4px;gap:2px;flex:none}
+.wk button{padding:8px 16px;border-radius:99px;font-size:13.5px;font-weight:700;color:#33466A;transition:.2s;white-space:nowrap}
+.wk button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:0 4px 10px rgba(15,42,85,.25)}
+.day{margin-top:26px}
+.day-h{display:flex;align-items:center;gap:12px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;letter-spacing:.2px;color:var(--blue);text-transform:uppercase;padding-bottom:10px}
+.day-h::after{content:"";height:1px;background:var(--line);flex:1}
+.day-h em{font-style:normal;font-size:11px;letter-spacing:.4px;background:#DBEAFE;color:#1D4ED8;border-radius:99px;padding:2px 9px}
+.day .grp{margin-top:0;border:1px solid var(--line);border-radius:16px;padding:16px 16px 18px;background:#FBFCFE}
+.day .grp + .grp{margin-top:14px}
+.lead-l{font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#9A6200;margin:4px 0 8px;display:flex;align-items:center;gap:6px}
+.lead-l .ic{font-size:14px}
+.sv-l{font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.srv.lead{background:#FFFBEF;border-color:#F3DFA8}
+.srv.lead .av{background:var(--gold);color:#3B2A00}
+.tag-l{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;background:#FCEFCB;color:#9A6200;border-radius:99px;padding:2px 8px;margin-left:8px;vertical-align:1px}
+.ev-people{margin-top:8px;font-size:13.5px;color:#33466A;line-height:1.6}
+.ev-people b{display:block;font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin:8px 0 4px}
+.ev-people .pp{display:flex;flex-wrap:wrap;gap:6px}
+.ev-people .pp span{background:var(--soft);border-radius:99px;padding:3px 11px;font-size:12.5px;font-weight:600}
+.ev-people .pp span.ld{background:#FCEFCB;color:#7A4D00}
 
 /* ---------- footer ---------- */
 footer{margin-top:84px;position:relative;color:#fff;background:var(--navy)}
@@ -229,6 +251,7 @@ footer svg.wave{position:absolute;left:0;right:0;top:-58px;width:100%;height:60p
   .sv-body{padding:4px 16px 22px}
   .srv-grid{grid-template-columns:1fr}
   .grp-h .count{margin-left:56px}
+  .wk{width:100%}.wk button{flex:1}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -254,6 +277,7 @@ footer svg.wave{position:absolute;left:0;right:0;top:-58px;width:100%;height:60p
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s7-6.2 7-11.8a7 7 0 0 0-14 0c0 5.6 7 11.8 7 11.8z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
     <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.1"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.2 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></symbol>
     <symbol id="i-cross" viewBox="0 0 24 24"><path d="M12 3v18M6 8h12"/></symbol>
     <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M13.6 21v-7.6h2.6l.5-3.1h-3.1V8.4c0-.9.4-1.6 1.7-1.6h1.5V4.1c-.3 0-1.2-.2-2.3-.2-2.4 0-4 1.4-4 4.1v2.3H7.7v3.1h2.8V21z"/></symbol>
     <symbol id="i-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></symbol>
@@ -340,7 +364,7 @@ footer svg.wave{position:absolute;left:0;right:0;top:-58px;width:100%;height:60p
     <div class="sv-hero-in">
       <a class="back" href="#top"><svg class="ic"><use href="#i-arrow-left"/></svg> Back to Home</a>
       <h1>Servers</h1>
-      <p>Who is serving at each Mass. Find your schedule and your fellow servers.</p>
+      <p>Who is serving at each Mass this week and next, with their leaders.</p>
     </div>
   </header>
 
@@ -348,6 +372,10 @@ footer svg.wave{position:absolute;left:0;right:0;top:-58px;width:100%;height:60p
     <section class="sv-panel" aria-labelledby="svTitle">
       <h2 class="sr" id="svTitle">Server list</h2>
       <div class="sv-tools">
+        <div class="wk" id="svWeek" role="group" aria-label="Week">
+          <button type="button" data-w="0" aria-pressed="true">This Week</button>
+          <button type="button" data-w="1" aria-pressed="false">Next Week</button>
+        </div>
         <div class="chips" id="svChips" role="group" aria-label="Filter by Mass"></div>
         <label class="search">
           <span class="sr">Search servers</span>
@@ -446,7 +474,6 @@ footer svg.wave{position:absolute;left:0;right:0;top:-58px;width:100%;height:60p
     if (h === 'servers') {
       $('viewHome').hidden = true; $('viewServers').hidden = false;
       setActive('navServers'); document.title = 'Servers · MQAP PYM';
-      if (!serversLoaded) loadServers();
       window.scrollTo(0, 0);
     } else {
       var wasServers = !$('viewServers').hidden;
@@ -495,6 +522,20 @@ footer svg.wave{position:absolute;left:0;right:0;top:-58px;width:100%;height:60p
       var l1 = el('div'); l1.appendChild(icon('calendar')); l1.appendChild(el('span', null, longDate(r.date))); more.appendChild(l1);
       if (r.time) { var l2 = el('div'); l2.appendChild(icon('clock')); l2.appendChild(el('span', null, fmtTime(r.time))); more.appendChild(l2); }
       if (r.location) { var l3 = el('div'); l3.appendChild(icon('pin')); l3.appendChild(el('span', null, r.location)); more.appendChild(l3); }
+      if (r.kind === 'normal' && SV) {
+        var sl = slotById(r.id);
+        if (sl && sl.servers.length) {
+          var pw = el('div', 'ev-people');
+          [[leadersOf(sl), 'Leader', 'ld'], [othersOf(sl), 'Servers', '']].forEach(function (g) {
+            if (!g[0].length) return;
+            pw.appendChild(el('b', null, g[1] === 'Leader' && g[0].length > 1 ? 'Leaders' : g[1]));
+            var row = el('div', 'pp');
+            g[0].forEach(function (m) { row.appendChild(el('span', g[2], m.name)); });
+            pw.appendChild(row);
+          });
+          more.appendChild(pw);
+        }
+      }
       if (r.category) more.appendChild(el('span', 'chip', r.category));
 
       btn.addEventListener('click', function () {
@@ -543,8 +584,8 @@ footer svg.wave{position:absolute;left:0;right:0;top:-58px;width:100%;height:60p
       .catch(fail);
   }
 
-  /* ---- servers view (names and roles only; no attendance status is ever requested or shown) ---- */
-  var SV = null, svSel = 'all';
+  /* ---- servers (names, roles and leaders only; no attendance status is ever requested or shown) ---- */
+  var SV = null, svSel = 'all', svWeek = 0;
   function initials(name) {
     var w = String(name).replace(/[^\p{L}\p{N}\s.'-]/gu, '').trim().split(/\s+/);
     var a = (w[0] || '?').charAt(0), b = w.length > 1 ? w[w.length - 1].charAt(0) : '';
@@ -555,65 +596,92 @@ footer svg.wave{position:absolute;left:0;right:0;top:-58px;width:100%;height:60p
     for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
     return h % 6;
   }
-  function slotLabel(s) { return s.name; }
+  function addDays(ymd, n) {
+    var p = parts(ymd), d = new Date(Date.UTC(p.y, p.m, p.d + n));
+    return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2);
+  }
+  function weekRange(w) {           // Sunday to Saturday; "this week" starts today
+    var t = SV.today, dow = new Date(Date.UTC(parts(t).y, parts(t).m, parts(t).d)).getUTCDay();
+    var endThis = addDays(t, 6 - dow);
+    return w === 0 ? [t, endThis] : [addDays(endThis, 1), addDays(endThis, 7)];
+  }
+  function slotById(id) { for (var i = 0; i < SV.slots.length; i++) if (SV.slots[i].id === id) return SV.slots[i]; return null; }
+  function leadersOf(s) { return s.servers.filter(function (m) { return m.leader; }); }
+  function othersOf(s) { return s.servers.filter(function (m) { return !m.leader; }); }
 
   function svChips() {
     var box = $('svChips'); box.textContent = '';
-    var total = SV.slots.reduce(function (n, s) { return n + s.servers.length; }, 0);
-    function chip(key, label, n) {
+    function chip(key, label) {
       var b = el('button', 'sc'); b.type = 'button'; b.setAttribute('aria-pressed', svSel === key ? 'true' : 'false');
-      b.appendChild(document.createTextNode(label)); b.appendChild(el('em', null, String(n)));
+      b.appendChild(document.createTextNode(label));
       b.addEventListener('click', function () { svSel = key; svChips(); svRender(); });
       box.appendChild(b);
     }
-    chip('all', 'All', total);
-    SV.slots.forEach(function (s) { chip(String(s.id), slotLabel(s), s.servers.length); });
+    chip('all', 'All Masses');
+    SV.slots.forEach(function (s) { chip(String(s.id), s.name); });
+  }
+
+  function person(m, lead) {
+    var li = el('li', 'srv' + (lead ? ' lead' : ''));
+    li.appendChild(el('span', 'av c' + hue(m.id, m.name), initials(m.name)));
+    var t = el('div', 'txt'), b = el('b', null, m.name);
+    t.appendChild(b);
+    if (m.role) t.appendChild(el('span', null, m.role));
+    li.appendChild(t); return li;
   }
 
   function svRender() {
     var body = $('svBody'); body.textContent = '';
     var q = $('svSearch').value.trim().toLowerCase();
-    var slots = SV.slots.filter(function (s) { return svSel === 'all' || String(s.id) === svSel; });
-    var shown = 0;
-    slots.forEach(function (s) {
-      var list = s.servers.filter(function (m) {
-        return !q || (m.name + ' ' + (m.role || '')).toLowerCase().indexOf(q) !== -1;
-      });
-      if (q && !list.length) return;
-      shown += list.length;
-      var g = el('section', 'grp');
-      var h = el('div', 'grp-h');
-      var tile = el('span', 'tile'); tile.appendChild(icon('church')); h.appendChild(tile);
-      var ttl = el('div'); ttl.appendChild(el('h3', null, s.name));
-      var meta = el('div', 'meta');
-      var m1 = el('span'); m1.appendChild(icon('clock'));
-      m1.appendChild(document.createTextNode(DAYS[s.dow] + (s.time ? ' · ' + fmtTime(s.time) : ''))); meta.appendChild(m1);
-      if (s.next_date) { var m2 = el('span'); m2.appendChild(icon('calendar')); m2.appendChild(document.createTextNode('Next: ' + shortDate(s.next_date))); meta.appendChild(m2); }
-      ttl.appendChild(meta); h.appendChild(ttl);
-      h.appendChild(el('span', 'count', list.length + (list.length === 1 ? ' server' : ' servers')));
-      g.appendChild(h);
-      if (!list.length) g.appendChild(el('p', 'none', 'No servers assigned yet.'));
-      else {
-        var ul = el('ul', 'srv-grid');
-        list.forEach(function (m) {
-          var li = el('li', 'srv');
-          li.appendChild(el('span', 'av c' + hue(m.id, m.name), initials(m.name)));
-          var t = el('div', 'txt'); t.appendChild(el('b', null, m.name));
-          if (m.role) t.appendChild(el('span', null, m.role));
-          li.appendChild(t); ul.appendChild(li);
-        });
-        g.appendChild(ul);
-      }
-      body.appendChild(g);
+    var r = weekRange(svWeek), shown = 0;
+    var days = {};
+    (SV.schedule || []).forEach(function (x) {
+      if (x.date < r[0] || x.date > r[1]) return;
+      if (svSel !== 'all' && String(x.slot_id) !== svSel) return;
+      (days[x.date] = days[x.date] || []).push(x);
     });
-    if (q && !shown) {
-      var st = el('div', 'state'); st.appendChild(icon('search'));
-      st.appendChild(el('div', null, 'No servers match “' + $('svSearch').value.trim() + '”.'));
+    Object.keys(days).sort().forEach(function (date) {
+      var day = el('section', 'day'), dh = el('div', 'day-h', longDate(date));
+      var diff = dayDiff(date, SV.today);
+      if (diff === 0) dh.appendChild(el('em', null, 'Today')); else if (diff === 1) dh.appendChild(el('em', null, 'Tomorrow'));
+      day.appendChild(dh);
+      var added = 0;
+      days[date].sort(function (a, b) { return String(a.time || '').localeCompare(String(b.time || '')); }).forEach(function (x) {
+        var s = slotById(x.slot_id); if (!s) return;
+        var L = leadersOf(s), O = othersOf(s);
+        if (q) {
+          var hit = function (m) { return (m.name + ' ' + (m.role || '')).toLowerCase().indexOf(q) !== -1; };
+          L = L.filter(hit); O = O.filter(hit);
+          if (!L.length && !O.length) return;
+        }
+        added++; shown += L.length + O.length;
+        var g = el('div', 'grp'), h = el('div', 'grp-h');
+        var tile = el('span', 'tile'); tile.appendChild(icon('church')); h.appendChild(tile);
+        var ttl = el('div'); ttl.appendChild(el('h3', null, s.name));
+        var meta = el('div', 'meta'), m1 = el('span'); m1.appendChild(icon('clock'));
+        m1.appendChild(document.createTextNode(s.time ? fmtTime(s.time) : DAYS[s.dow])); meta.appendChild(m1);
+        ttl.appendChild(meta); h.appendChild(ttl);
+        var n = L.length + O.length;
+        h.appendChild(el('span', 'count', n + (n === 1 ? ' person' : ' people')));
+        g.appendChild(h);
+        if (L.length) {
+          var ll = el('div', 'lead-l'); ll.appendChild(icon('star')); ll.appendChild(document.createTextNode(L.length > 1 ? 'Leaders' : 'Leader')); g.appendChild(ll);
+          var ul0 = el('ul', 'srv-grid'); L.forEach(function (m) { ul0.appendChild(person(m, true)); }); g.appendChild(ul0);
+        }
+        if (O.length) {
+          g.appendChild(el('div', 'sv-l', 'Servers'));
+          var ul = el('ul', 'srv-grid'); O.forEach(function (m) { ul.appendChild(person(m, false)); }); g.appendChild(ul);
+        }
+        if (!L.length && !O.length) g.appendChild(el('p', 'none', 'No servers assigned yet.'));
+        day.appendChild(g);
+      });
+      if (added) body.appendChild(day);
+    });
+    if (!body.firstChild) {
+      var st = el('div', 'state');
+      if (q) { st.appendChild(icon('search')); st.appendChild(el('div', null, 'No servers match “' + $('svSearch').value.trim() + '”.')); }
+      else { st.appendChild(icon('calendar-x')); st.appendChild(el('div', null, svWeek ? 'No serving schedule for next week yet.' : 'No serving schedule for the rest of this week.')); }
       body.appendChild(st);
-    } else if (!slots.length) {
-      var s2 = el('div', 'state'); s2.appendChild(icon('users'));
-      s2.appendChild(el('div', null, 'No serving schedule yet. Please check back soon!'));
-      body.appendChild(s2);
     }
   }
 
@@ -636,12 +704,21 @@ footer svg.wave{position:absolute;left:0;right:0;top:-58px;width:100%;height:60p
         if (!j || !j.success || !j.data || !Array.isArray(j.data.slots)) throw new Error('failed');
         SV = j.data; serversLoaded = true; svSel = 'all';
         svChips(); svRender();
+        if (DATA) render();           // Normal Server rows can now show who is serving
       })
       .catch(svFail);
   }
   $('svSearch').addEventListener('input', function () { if (SV) svRender(); });
+  document.querySelectorAll('#svWeek button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      svWeek = +b.getAttribute('data-w');
+      document.querySelectorAll('#svWeek button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      if (SV) svRender();
+    });
+  });
 
   load();
+  loadServers();
   route(true);
 })();
 </script>
