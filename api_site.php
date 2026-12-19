@@ -5,14 +5,43 @@
  * Exposes ONLY: title, date, time, place and category of upcoming events + the weekly Normal Serve slots.
  * No names, no attendance, no leaders, no cancellation reasons.
  */
-require_once __DIR__ . '/session.php';
-header('Content-Type: application/json; charset=utf-8');
-require_once __DIR__ . '/config.php';
-require_once __DIR__ . '/security.php';
-
-// Anonymous visitors never keep a session / cookie, so the CDN is allowed to cache the answer.
-if (session_status() === PHP_SESSION_ACTIVE) @session_abort();
-header_remove('Set-Cookie');
+if (is_file(__DIR__ . '/config.php')) {
+    // Inside the attendance system project
+    require_once __DIR__ . '/session.php';
+    header('Content-Type: application/json; charset=utf-8');
+    require_once __DIR__ . '/config.php';          // sets $pdo
+    require_once __DIR__ . '/security.php';        // clientIp / rlCount / rlHit
+    // Anonymous visitors never keep a session / cookie, so the CDN is allowed to cache the answer.
+    if (session_status() === PHP_SESSION_ACTIVE) @session_abort();
+    header_remove('Set-Cookie');
+} else {
+    // Stand-alone MQAP PYM website project
+    require_once __DIR__ . '/db.php';
+    header('Content-Type: application/json; charset=utf-8');
+    try { $pdo = pym_connect(); }
+    catch (Throwable $e) {
+        error_log('MQAP PYM database connection failed: ' . $e->getMessage());
+        http_response_code(500);
+        echo json_encode(['success' => false, 'message' => 'The events could not be loaded right now.', 'data' => null]);
+        exit;
+    }
+    if (!function_exists('clientIp')) {
+        function clientIp() { return $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? 'unknown'; }
+        function rlCount($pdo, $bucket, $key, $window) {
+            try {
+                $s = $pdo->prepare("SELECT COUNT(*) FROM rate_limits WHERE bucket = ? AND rkey = ? AND hit_at > ?");
+                $s->execute([$bucket, substr($key, 0, 150), time() - $window]);
+                return (int)$s->fetchColumn();
+            } catch (Throwable $e) { return 0; }
+        }
+        function rlHit($pdo, $bucket, $key) {
+            try {
+                $nid = (int)$pdo->query("SELECT COALESCE(MAX(id),0) FROM rate_limits")->fetchColumn() + 1;
+                $pdo->prepare("INSERT INTO rate_limits (id, bucket, rkey, hit_at) VALUES (?,?,?,?)")->execute([$nid, $bucket, substr($key, 0, 150), time()]);
+            } catch (Throwable $e) { /* rate-limit table missing: skip */ }
+        }
+    }
+}
 
 function site_respond($ok, $msg = '', $data = null, $code = 200) {
     http_response_code($code);
