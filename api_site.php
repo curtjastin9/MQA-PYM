@@ -1,0 +1,88 @@
+<?php
+/**
+ * Public, read-only feed for the MQAP PYM website (no login).
+ * Reached through api_bulk.php (?action=site_upcoming) so it does not use an extra Vercel function.
+ * Exposes ONLY: title, date, time, place and category of upcoming events + the weekly Normal Serve slots.
+ * No names, no attendance, no leaders, no cancellation reasons.
+ */
+require_once __DIR__ . '/session.php';
+header('Content-Type: application/json; charset=utf-8');
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/security.php';
+
+// Anonymous visitors never keep a session / cookie, so the CDN is allowed to cache the answer.
+if (session_status() === PHP_SESSION_ACTIVE) @session_abort();
+header_remove('Set-Cookie');
+
+function site_respond($ok, $msg = '', $data = null, $code = 200) {
+    http_response_code($code);
+    echo json_encode(['success' => $ok, 'message' => $msg, 'data' => $data], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+if (rlCount($pdo, 'site', clientIp(), 60) >= 90) {
+    header('Cache-Control: no-store');
+    site_respond(false, 'Too many requests. Please wait a minute and try again.', null, 429);
+}
+rlHit($pdo, 'site', clientIp());
+
+$today = date('Y-m-d');
+$cut = static function ($s, $n) { return function_exists('mb_substr') ? mb_substr((string)$s, 0, $n) : substr((string)$s, 0, $n); };
+$hm  = static function ($t) { return ($t === null || $t === '') ? null : substr((string)$t, 0, 5); };
+
+/* ---- events (any row of the events table that is today or later) ---- */
+$events = [];
+try {
+    $st = $pdo->prepare("SELECT e.id, e.title, e.event_date, e.event_time, e.location, c.name AS category
+        FROM events e LEFT JOIN event_categories c ON c.id = e.category_id
+        WHERE e.event_date >= ? AND e.event_date <= DATE_ADD(?, INTERVAL 180 DAY)
+        ORDER BY e.event_date ASC, e.event_time ASC, e.id ASC LIMIT 40");
+    $st->execute([$today, $today]);
+    foreach ($st->fetchAll() as $r) {
+        $events[] = [
+            'kind' => 'event', 'id' => (int)$r['id'], 'title' => $cut($r['title'], 120),
+            'date' => substr((string)$r['event_date'], 0, 10), 'time' => $hm($r['event_time']),
+            'location' => $cut($r['location'] ?? '', 120), 'category' => $cut($r['category'] ?? '', 60),
+        ];
+    }
+} catch (Throwable $e) { error_log('PYM site events: ' . $e->getMessage()); }
+
+/* ---- Normal Serve: weekly slots for the next 21 days, minus cancelled dates ---- */
+$normal = [];
+try {
+    $slots = $pdo->query("SELECT id, name, dow, slot_time FROM groups_slots ORDER BY dow ASC, slot_time ASC")->fetchAll();
+    $skip = [];
+    try {
+        foreach ($pdo->query("SELECT slot_id, cancel_date FROM slot_cancellations")->fetchAll() as $r)
+            $skip[(int)$r['slot_id'] . '|' . substr((string)$r['cancel_date'], 0, 10)] = true;
+    } catch (Throwable $e) { /* table may not exist yet: nothing is cancelled */ }
+
+    for ($i = 0; $i < 21; $i++) {
+        $ts = strtotime("$today +$i day");
+        $d = date('Y-m-d', $ts);
+        $dow = (int)date('w', $ts);
+        foreach ($slots as $s) {
+            if ((int)$s['dow'] !== $dow || isset($skip[(int)$s['id'] . '|' . $d])) continue;
+            $normal[] = [
+                'kind' => 'normal', 'id' => (int)$s['id'], 'title' => $cut($s['name'], 120),
+                'date' => $d, 'time' => $hm($s['slot_time']), 'location' => '', 'category' => 'Normal Serve',
+            ];
+        }
+    }
+} catch (Throwable $e) { error_log('PYM site normal serve: ' . $e->getMessage()); }
+
+/* ---- General calendar: everything together, soonest first ---- */
+$cal = array_merge($events, array_filter($normal, static function ($n) use ($today) {
+    return $n['date'] <= date('Y-m-d', strtotime("$today +14 day"));
+}));
+usort($cal, static function ($a, $b) {
+    return [$a['date'], $a['time'] ?? '99:99', $a['kind']] <=> [$b['date'], $b['time'] ?? '99:99', $b['kind']];
+});
+
+header('Cache-Control: public, max-age=30, s-maxage=60, stale-while-revalidate=300');
+site_respond(true, '', [
+    'today' => $today,
+    'events' => $events,
+    'normal' => array_slice($normal, 0, 30),
+    'calendar' => array_slice($cal, 0, 40),
+]);

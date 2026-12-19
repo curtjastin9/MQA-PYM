@@ -1,0 +1,41 @@
+{
+  "regions": ["sin1"],
+  "crons": [
+    { "path": "/api_backup.php?action=cron", "schedule": "0 18 * * *" }
+  ],
+  "builds": [
+    { "src": "home.php", "use": "vercel-php@0.7.3", "config": { "includeFiles": ["*.php"] } },
+    { "src": "index.php", "use": "vercel-php@0.7.3", "config": { "includeFiles": ["*.php"] } },
+    { "src": "login.php", "use": "vercel-php@0.7.3", "config": { "includeFiles": ["*.php"] } },
+    { "src": "api.php", "use": "vercel-php@0.7.3", "config": { "includeFiles": ["*.php"] } },
+    { "src": "api_records.php", "use": "vercel-php@0.7.3", "config": { "includeFiles": ["*.php"] } },
+    { "src": "api_coy.php", "use": "vercel-php@0.7.3", "config": { "includeFiles": ["*.php"] } },
+    { "src": "api_attendance.php", "use": "vercel-php@0.7.3", "config": { "includeFiles": ["*.php"] } },
+    { "src": "api_account.php", "use": "vercel-php@0.7.3", "config": { "includeFiles": ["*.php"] } },
+    { "src": "api_slotchange.php", "use": "vercel-php@0.7.3", "config": { "includeFiles": ["*.php"] } },
+    { "src": "api_eventleaders.php", "use": "vercel-php@0.7.3", "config": { "includeFiles": ["*.php"] } },
+    { "src": "api_bulk.php", "use": "vercel-php@0.7.3", "config": { "includeFiles": ["*.php"] } },
+    { "src": "api_backup.php", "use": "vercel-php@0.7.3", "config": { "includeFiles": ["*.php"] } },
+    { "src": "mqap.html", "use": "@vercel/static" },
+    { "src": "**/*.png", "use": "@vercel/static" },
+    { "src": "**/*.jpg", "use": "@vercel/static" },
+    { "src": "**/*.jpeg", "use": "@vercel/static" },
+    { "src": "**/*.ico", "use": "@vercel/static" },
+    { "src": "**/*.svg", "use": "@vercel/static" },
+    { "src": "**/*.webp", "use": "@vercel/static" },
+    { "src": "**/*.PNG", "use": "@vercel/static" },
+    { "src": "**/*.JPG", "use": "@vercel/static" },
+    { "src": "**/*.css", "use": "@vercel/static" },
+    { "src": "**/*.js", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/(.*)\\.(css|js|png|jpg|jpeg|svg|ico|webp|PNG|JPG)", "headers": { "Cache-Control": "public, max-age=300" }, "continue": true },
+    { "src": "/", "dest": "/home.php" },
+    { "src": "/(mqap|pym|site)/?", "dest": "/mqap.html" },
+    { "src": "/(index|login)\\.html", "dest": "/home.php" },
+    { "src": "/(home|index|login|api|api_records|api_coy|api_attendance|api_account|api_slotchange|api_eventleaders|api_bulk|api_backup)\\.php", "dest": "/$1.php" },
+    { "src": "/(session|config|security|attendance_schema|mail|eventleaders_lib|api_bulkdelete|api_bulkyouth|api_bulkusers|api_timeslot|api_normalserve|api_eventgroup|api_attendees|api_slotskip|slotskip_lib|attendance_counts|backup_lib|api_site)\\.php", "status": 404, "dest": "/home.php" },
+    { "handle": "filesystem" },
+    { "src": "/logo\\.png", "dest": "/LOGO.png" }
+  ]
+}
