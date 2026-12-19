@@ -346,6 +346,57 @@ body.dr-lock{overflow:hidden}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* ---------- responsive ---------- */
+/* =====================================================================
+   EVENTS CALENDAR VIEW
+   ===================================================================== */
+.cal-panel{background:#fff;border-radius:26px;box-shadow:0 24px 60px rgba(14,33,71,.14);border:1px solid rgba(227,233,242,.9);padding:26px 26px 22px}
+.cal-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.cal-top h2{font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:-.3px;line-height:1.15}
+.cal-top p{font-size:13px;color:var(--muted);margin-top:3px}
+.cal-ctl{margin-left:auto;display:flex;align-items:center;gap:10px}
+.cal-ctl .m{font-family:var(--serif);font-weight:700;font-size:19px;min-width:156px;text-align:center}
+.cal-ctl .nb{width:42px;height:42px;border-radius:50%;border:1.5px solid #D5DFEE;background:#fff;display:grid;place-items:center;font-size:17px;transition:.2s}
+.cal-ctl .nb:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.cal-ctl .td{height:42px;padding:0 18px;border-radius:99px;border:1.5px solid #D5DFEE;font-weight:700;font-size:13.5px;transition:.2s;background:#fff}
+.cal-ctl .td:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.cal-key{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.cal-key .pill{font-size:11.5px;padding:4px 11px}
+.cal-key .pill::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--kd);margin-right:7px}
+.cal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:10px}
+.cal-dow span{text-align:center;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#7D8DA8}
+.cal-dow span:first-child,.cal-dow span:last-child{color:var(--blue)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.cell{min-height:128px;border:1px solid #E3EAF4;border-radius:16px;background:#fff;padding:10px 9px 9px;display:flex;flex-direction:column;gap:5px;min-width:0;transition:border-color .2s,box-shadow .2s}
+.cell.blank{background:transparent;border:0}
+.cell:not(.blank):hover{border-color:#C9D6EA;box-shadow:0 6px 18px rgba(14,33,71,.07)}
+.cell.past{background:#F4F6FA}
+.cell.past .cn{color:#9AA7BE}
+.cell.today{border:2px solid var(--navy);box-shadow:0 8px 22px rgba(14,33,71,.14)}
+.cell.today .cn{background:var(--navy);color:#fff}
+.cell .ch{display:flex;align-items:center;gap:7px;padding:0 3px}
+.cell .cn{min-width:28px;height:28px;padding:0 7px;border-radius:99px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px}
+.cell .cw{font-size:10px;font-weight:700;letter-spacing:.08em;color:#9AA7BE;text-transform:uppercase}
+.cell .cw.today{color:var(--gold-d)}
+.cc{display:flex;align-items:center;gap:6px;width:100%;text-align:left;padding:6px 8px;border-radius:9px;background:var(--kb);color:var(--kt);border-left:3px solid var(--kd);font-size:11.5px;font-weight:700;line-height:1.25;transition:transform .15s,box-shadow .15s;min-width:0}
+.cc:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(14,33,71,.14)}
+.cc .tm{flex:none;font-weight:800;opacity:.85}
+.cc .tt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cell.past .cc{opacity:.65}
+.more{font-size:11.5px;font-weight:700;color:var(--blue);padding:3px 8px;text-align:left;border-radius:8px}
+.more:hover{background:#EAF0FA}
+.cal-empty{margin-top:18px}
+@media (max-width:860px){
+  .cal-panel{padding:18px 14px}
+  .cal-dow{display:none}
+  .cal-grid{grid-template-columns:1fr;gap:10px}
+  .cell.blank,.cell.noev:not(.today){display:none}
+  .cell{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;padding:12px}
+  .cell .ch{flex:none;width:76px;flex-direction:column;align-items:flex-start;gap:2px}
+  .cell .cc,.cell .more{flex:1 1 calc(100% - 92px);margin-left:auto;width:auto}
+  .cell .cc + .cc,.cell .cc + .more{margin-left:auto}
+  .cal-ctl{margin-left:0;width:100%;justify-content:space-between}
+  .cal-ctl .m{min-width:0;flex:1}
+}
 @media (min-width:1500px){:root{--sx:19vw}}
 @media (max-width:1400px) and (min-width:1061px){:root{--sx:10vw}.copy{width:min(580px,100%)}}
 @media (max-width:1280px){
@@ -491,7 +542,7 @@ body.dr-lock{overflow:hidden}
         <button type="button" class="join" data-soon="Join Our Community">Join Our Community <svg class="ic"><use href="#i-arrow-right"/></svg></button>
       </div>
 
-      <section class="card" id="events" aria-labelledby="evTitle">
+      <section class="card" id="evCard" aria-labelledby="evTitle">
         <div class="card-h">
           <svg class="ic"><use href="#i-calendar"/></svg>
           <h2 id="evTitle">Upcoming Events</h2>
@@ -544,6 +595,36 @@ body.dr-lock{overflow:hidden}
         </label>
       </div>
       <div class="sv-body" id="svBody" aria-live="polite"></div>
+    </section>
+  </main>
+  <p class="sv-note">Schedules may change. Please check with your coordinator for last-minute updates.</p>
+</div>
+
+<!-- ================= EVENTS CALENDAR VIEW ================= -->
+<div id="viewEvents" hidden>
+  <header class="sv-hero">
+    <img src="mary-bg.jpg" alt="" width="2048" height="1365" decoding="async"/>
+    <div class="sv-hero-in">
+      <a class="back" href="#top"><svg class="ic"><use href="#i-arrow-left"/></svg> Back to Home</a>
+      <h1>Events Calendar</h1>
+      <p>Masses, outreach, formation and fellowship. Tap any event to see the full details.</p>
+    </div>
+  </header>
+  <main class="sv-wrap">
+    <section class="cal-panel" aria-labelledby="calTitle">
+      <div class="cal-top">
+        <div><h2 id="calTitle">Youth Ministry Calendar</h2><p>Normal Serve, events and the parish calendar in one place</p></div>
+        <div class="cal-ctl">
+          <button type="button" class="nb" id="calPrev" aria-label="Previous month"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
+          <div class="m" id="calMonth" aria-live="polite"></div>
+          <button type="button" class="nb" id="calNext" aria-label="Next month"><svg class="ic"><use href="#i-chevron"/></svg></button>
+          <button type="button" class="td" id="calToday">Today</button>
+        </div>
+      </div>
+      <div class="cal-key" id="calKey"></div>
+      <div class="cal-dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div id="calEmpty" class="cal-empty" hidden></div>
     </section>
   </main>
   <p class="sv-note">Schedules may change. Please check with your coordinator for last-minute updates.</p>
@@ -656,16 +737,18 @@ body.dr-lock{overflow:hidden}
     var h = (location.hash || '').replace('#', '');
     closeMenu(); closeDrawer(true);
     if (h === 'servers') {
-      $('viewHome').hidden = true; $('viewServers').hidden = false;
+      $('viewHome').hidden = true; $('viewEvents').hidden = true; $('viewServers').hidden = false;
       setActive('navServers'); document.title = 'Servers · MQAP PYM';
       window.scrollTo(0, 0);
+    } else if (h === 'events') {
+      $('viewHome').hidden = true; $('viewServers').hidden = true; $('viewEvents').hidden = false;
+      setActive('navEvents'); document.title = 'Events Calendar · MQAP PYM';
+      renderCal(); window.scrollTo(0, 0);
     } else {
-      var wasServers = !$('viewServers').hidden;
-      $('viewServers').hidden = true; $('viewHome').hidden = false;
+      $('viewServers').hidden = true; $('viewEvents').hidden = true; $('viewHome').hidden = false;
       document.title = 'MQAP PYM · Mary Queen of Apostles Parish Youth Ministry';
-      setActive(h === 'events' ? 'navEvents' : 'navHome');
-      if (h === 'events') { var c = $('events'); if (c) c.scrollIntoView({ block: 'start' }); }
-      else if (wasServers || !initial) window.scrollTo(0, 0);
+      setActive('navHome');
+      window.scrollTo(0, 0);
     }
   }
   window.addEventListener('hashchange', function () { route(false); });
@@ -926,7 +1009,7 @@ body.dr-lock{overflow:hidden}
     render();
   }
   document.querySelectorAll('.tab').forEach(function (b) { b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); }); });
-  $('viewAll').addEventListener('click', function () { expanded = !expanded; render(); });
+  $('viewAll').addEventListener('click', function () { location.hash = '#events'; });
 
   function skeleton() {
     var l = $('list'); l.textContent = '';
@@ -945,7 +1028,7 @@ body.dr-lock{overflow:hidden}
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j || !j.success) throw new Error((j && j.message) || 'failed');
-        DATA = j.data;
+        DATA = j.data; calInit();
         if (firstLoad) {
           firstLoad = false;
           if (!DATA.events.length && DATA.calendar.length) tab = 'calendar';
@@ -1097,6 +1180,74 @@ body.dr-lock{overflow:hidden}
       if (SV) svRender();
     });
   });
+
+  /* ---- events calendar (month grid) ---- */
+  var calY = null, calM = null, CAL_LIST = [], openCells = {};
+  function allItems() { return (DATA.events || []).concat(DATA.normal || [], DATA.calendar || []); }
+  function ymdOf(y, m, d) { return y + '-' + pad(m + 1) + '-' + pad(d); }
+  function calInit() {
+    if (calY == null) { var t = parts(DATA.today); calY = t.y; calM = t.m; }
+    if (!$('viewEvents').hidden) renderCal();
+  }
+  function catOf(r) { return r.kind === 'normal' ? 'Normal Serve' : (r.category || 'Event'); }
+  function renderCal() {
+    var g = $('calGrid'); g.textContent = '';
+    if (!DATA || calY == null) { for (var s = 0; s < 3; s++) g.appendChild(el('div', 'sk')); return; }
+    $('calMonth').textContent = MONTH_FULL[calM] + ' ' + calY;
+    var by = {}, flat = [];
+    allItems().forEach(function (r) {
+      var p = parts(r.date);
+      if (p.y === calY && p.m === calM) (by[p.d] = by[p.d] || []).push(r);
+    });
+    var cats = {};
+    Object.keys(by).forEach(function (d) {
+      by[d].sort(function (a, b) { return String(a.time || '').localeCompare(String(b.time || '')); });
+    });
+    var first = new Date(Date.UTC(calY, calM, 1)).getUTCDay();
+    var n = new Date(Date.UTC(calY, calM + 1, 0)).getUTCDate();
+    for (var i = 0; i < first; i++) g.appendChild(el('div', 'cell blank'));
+    for (var d = 1; d <= n; d++) {
+      var ymd = ymdOf(calY, calM, d), diff = dayDiff(ymd, DATA.today), list = by[d] || [];
+      var c = el('div', 'cell' + (diff === 0 ? ' today' : diff < 0 ? ' past' : '') + (list.length ? '' : ' noev'));
+      var h = el('div', 'ch'); h.appendChild(el('span', 'cn', String(d)));
+      h.appendChild(el('span', 'cw' + (diff === 0 ? ' today' : ''), diff === 0 ? 'Today' : DAYS[dowOf(ymd)].slice(0, 3)));
+      c.appendChild(h);
+      var cap = 3, isOpen = !!openCells[ymd], showN = isOpen ? list.length : Math.min(cap, list.length);
+      list.forEach(function (r) { flat.push(r); cats[catOf(r)] = 1; });
+      list.slice(0, showN).forEach(function (r) {
+        var b = el('button', 'cc ' + catClass(catOf(r))); b.type = 'button';
+        b.title = r.title; b.setAttribute('aria-haspopup', 'dialog');
+        if (r.time) b.appendChild(el('span', 'tm', fmtTime(r.time).replace(':00 ', ' ')));
+        b.appendChild(el('span', 'tt', r.title));
+        b.setAttribute('data-i', '');
+        b._r = r; c.appendChild(b);
+      });
+      if (list.length > cap) {
+        var mb = el('button', 'more', isOpen ? 'Show less' : '+' + (list.length - cap) + ' more'); mb.type = 'button';
+        (function (key) { mb.addEventListener('click', function () { openCells[key] = !openCells[key]; renderCal(); }); })(ymd);
+        c.appendChild(mb);
+      }
+      g.appendChild(c);
+    }
+    CAL_LIST = flat.sort(function (a, b) { return (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')); });
+    g.querySelectorAll('.cc').forEach(function (b) {
+      b.addEventListener('click', function () { CURLIST = CAL_LIST; openDrawer(CAL_LIST.indexOf(b._r), b); });
+    });
+    var key = $('calKey'); key.textContent = '';
+    Object.keys(cats).sort().forEach(function (k) { key.appendChild(el('span', 'pill ' + catClass(k), k)); });
+    var em = $('calEmpty');
+    if (!flat.length) {
+      em.hidden = false; em.textContent = '';
+      var box = el('div', 'empty'); box.appendChild(icon('calendar'));
+      var t = el('div'); t.appendChild(el('b', null, 'Nothing scheduled in ' + MONTH_FULL[calM]));
+      t.appendChild(document.createTextNode('Only upcoming events are listed. Use the arrows to check another month.'));
+      box.appendChild(t); em.appendChild(box);
+    } else em.hidden = true;
+  }
+  function calGo(n) { calM += n; if (calM < 0) { calM = 11; calY--; } if (calM > 11) { calM = 0; calY++; } renderCal(); }
+  $('calPrev').addEventListener('click', function () { if (DATA) calGo(-1); });
+  $('calNext').addEventListener('click', function () { if (DATA) calGo(1); });
+  $('calToday').addEventListener('click', function () { if (!DATA) return; var t = parts(DATA.today); calY = t.y; calM = t.m; renderCal(); });
 
   load();
   loadServers();
