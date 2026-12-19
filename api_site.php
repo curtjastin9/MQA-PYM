@@ -168,6 +168,35 @@ try {
     }
 } catch (Throwable $e) { error_log('PYM site normal serve: ' . $e->getMessage()); }
 
+/* ---- Past (last 120 days), shown greyed-out on the calendar ---- */
+$pastEvents = [];
+try {
+    $st = $pdo->prepare("SELECT e.id, e.title, e.event_date, e.event_time, e.location, c.name AS category
+        FROM events e LEFT JOIN event_categories c ON c.id = e.category_id
+        WHERE e.event_date < ? AND e.event_date >= DATE_SUB(?, INTERVAL 120 DAY)
+        ORDER BY e.event_date ASC, e.event_time ASC, e.id ASC LIMIT 120");
+    $st->execute([$today, $today]);
+    foreach ($st->fetchAll() as $r) {
+        $pastEvents[] = [
+            'kind' => 'event', 'id' => (int)$r['id'], 'title' => $cut($r['title'], 120),
+            'date' => substr((string)$r['event_date'], 0, 10), 'time' => $hm($r['event_time']),
+            'location' => $cut($r['location'] ?? '', 120), 'category' => $cut($r['category'] ?? '', 60),
+        ];
+    }
+} catch (Throwable $e) { error_log('PYM site past events: ' . $e->getMessage()); }
+
+$pastNormal = [];
+try {
+    for ($i = 120; $i >= 1; $i--) {
+        $ts = strtotime("$today -$i day"); $d = date('Y-m-d', $ts); $dow = (int)date('w', $ts);
+        foreach (($slots ?? []) as $s) {
+            if ((int)$s['dow'] !== $dow || isset(($skip ?? [])[(int)$s['id'] . '|' . $d])) continue;
+            $pastNormal[] = ['kind' => 'normal', 'id' => (int)$s['id'], 'title' => $cut($s['name'], 120),
+                'date' => $d, 'time' => $hm($s['slot_time']), 'location' => '', 'category' => 'Normal Serve'];
+        }
+    }
+} catch (Throwable $e) { error_log('PYM site past normal: ' . $e->getMessage()); }
+
 /* ---- General calendar: everything together, soonest first ---- */
 $cal = array_merge($events, array_filter($normal, static function ($n) use ($today) {
     return $n['date'] <= date('Y-m-d', strtotime("$today +14 day"));
@@ -182,4 +211,6 @@ site_respond(true, '', [
     'events' => $events,
     'normal' => array_slice($normal, 0, 30),
     'calendar' => array_slice($cal, 0, 40),
+    'past_events' => $pastEvents,
+    'past_normal' => $pastNormal,
 ]);
