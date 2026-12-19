@@ -66,15 +66,17 @@ $hm  = static function ($t) { return ($t === null || $t === '') ? null : substr(
    contact details or anything else about a person. Names are shortened to
    "First name + last initial" unless SITE_SERVERS_NAME_MODE=full is set.
 
-   !! Edit the SQL in $SERVERS_SQL to match the attendance system's own table/column names.
-   It must return: id, first_name, last_name, role (optional), is_leader (1/0), slot_id.
+   The members table, the link to each Mass and the leader flag are found automatically (see servers_lookup.php).
+   To override, set SITE_SERVERS_SQL to a SELECT returning: id, first_name, last_name, role, is_leader, slot_id.
+   To see what was detected, set SITE_DEBUG_TOKEN=abc and open ...?action=site_servers&debug=abc
    ===================================================================================== */
 if (($_GET['action'] ?? '') === 'site_servers') {
     $nameMode = strtolower((string)(getenv('SITE_SERVERS_NAME_MODE') ?: 'short'));
-    $SERVERS_SQL = "SELECT m.id, m.first_name, m.last_name, m.role, m.is_leader, m.slot_id
-                    FROM members m
-                    WHERE m.slot_id IS NOT NULL AND COALESCE(m.is_active, 1) = 1
-                    ORDER BY m.is_leader DESC, m.first_name ASC, m.last_name ASC";
+    require_once __DIR__ . '/servers_lookup.php';
+    $SERVERS_SQL = null; $why = '';
+    try { [$SERVERS_SQL, $why] = pym_servers_query($pdo); }
+    catch (Throwable $e) { $why = 'schema lookup failed: ' . $e->getMessage(); error_log('PYM site servers (schema): ' . $e->getMessage()); }
+    if ($SERVERS_SQL === null) error_log('PYM site servers: ' . $why);
 
     $slots = [];
     try {
@@ -89,7 +91,7 @@ if (($_GET['action'] ?? '') === 'site_servers') {
 
     $bySlot = [];
     try {
-        foreach ($pdo->query($SERVERS_SQL)->fetchAll() as $r) {
+        foreach ($SERVERS_SQL === null ? [] : $pdo->query($SERVERS_SQL)->fetchAll() as $r) {
             $first = trim((string)($r['first_name'] ?? '')); $last = trim((string)($r['last_name'] ?? ''));
             if ($first === '' && $last === '') continue;
             $nm = ($nameMode === 'full' || $last === '')
@@ -117,8 +119,11 @@ if (($_GET['action'] ?? '') === 'site_servers') {
             'time' => $hm($s['slot_time']), 'next_date' => $next, 'servers' => $bySlot[(int)$s['id']] ?? [],
         ];
     }
-    header('Cache-Control: public, max-age=30, s-maxage=60, stale-while-revalidate=300');
-    site_respond(true, '', ['today' => $today, 'slots' => $out, 'schedule' => $schedule]);
+    $dbg = (($tok = getenv('SITE_DEBUG_TOKEN')) && hash_equals($tok, (string)($_GET['debug'] ?? '')));
+    header($dbg ? 'Cache-Control: no-store' : 'Cache-Control: public, max-age=30, s-maxage=60, stale-while-revalidate=300');
+    $payload = ['today' => $today, 'slots' => $out, 'schedule' => $schedule];
+    if ($dbg) $payload['debug'] = ['detected' => $why, 'sql' => $SERVERS_SQL, 'slots_found' => count($slots), 'people_found' => array_sum(array_map('count', $bySlot))];
+    site_respond(true, '', $payload);
 }
 
 
