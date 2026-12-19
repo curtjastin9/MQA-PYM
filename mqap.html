@@ -543,6 +543,9 @@ body.dr-lock{overflow:hidden}
 .ag-row.done b,.ag-row.done .ag-time,.ag-row.done .sub{color:#7C889D}
 .ag-row.done b{text-decoration:line-through;text-decoration-thickness:1px}
 .ag-row.done .pill{background:#DCE1E9;color:#6B778C}
+.cal-bar .cal-search{margin-left:auto;flex:0 1 300px;min-width:200px}
+.cal-bar .seg.vw{margin-left:0}
+@media (max-width:860px){.cal-bar .cal-search{flex:1 1 100%;margin-left:0;order:3}}
 </style>
 </head>
 <body>
@@ -714,6 +717,11 @@ body.dr-lock{overflow:hidden}
           <button type="button" data-f="events" aria-pressed="false">Events <em>0</em></button>
           <button type="button" data-f="calendar" aria-pressed="false">General Calendar <em>0</em></button>
         </div>
+        <label class="search cal-search">
+          <span class="sr">Search events</span>
+          <svg class="ic"><use href="#i-search"/></svg>
+          <input type="search" id="calSearch" placeholder="Search events, place or name" autocomplete="off"/>
+        </label>
         <div class="seg vw" id="calView" role="group" aria-label="View">
           <button type="button" data-v="month" aria-pressed="true"><svg class="ic"><use href="#i-calendar"/></svg><span>Month</span></button>
           <button type="button" data-v="list" aria-pressed="false"><svg class="ic"><use href="#i-menu"/></svg><span>List</span></button>
@@ -1345,11 +1353,24 @@ body.dr-lock{overflow:hidden}
     nx.appendChild(w2); box.appendChild(nx);
   }
 
+  function calMatch(r, q) {
+    var hay = [r.title, r.location, catOf(r), r.description, r.leaders, r.servers, r.audience, r.notes, longDate(r.date), r.time ? fmtTime(r.time) : ''];
+    if (r.kind === 'normal' && SV) {
+      var sl = slotById(r.id);
+      if (sl) sl.servers.forEach(function (m) { hay.push(m.name, m.role); });
+    }
+    return hay.join(' ').toLowerCase().indexOf(q) !== -1;
+  }
   function renderCal() {
     var g = $('calGrid'); g.textContent = '';
     if (!DATA || calY == null) { for (var s = 0; s < 3; s++) g.appendChild(el('div', 'sk')); return; }
     $('calMonth').textContent = MONTH_FULL[calM] + ' ' + calY;
     var items = allItems().filter(function (r) { var p = parts(r.date); return p.y === calY && p.m === calM; });
+    var sc = { all: items.length, normal: 0, events: 0, calendar: 0 };
+    items.forEach(function (r) { sc[r._src]++; if (r._cal) sc.calendar++; });
+    renderStats(sc);
+    var q = ($('calSearch').value || '').trim().toLowerCase();
+    if (q) items = items.filter(function (r) { return calMatch(r, q); });
     var counts = { all: items.length, normal: 0, events: 0, calendar: 0 };
     items.forEach(function (r) { counts[r._src]++; if (r._cal) counts.calendar++; });
     document.querySelectorAll('#calTabs button').forEach(function (b) {
@@ -1358,7 +1379,6 @@ body.dr-lock{overflow:hidden}
       b.querySelector('em').textContent = counts[k] || 0;
     });
     document.querySelectorAll('#calView button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === calView ? 'true' : 'false'); });
-    renderStats(counts);
     if (calFilter !== 'all') items = items.filter(function (r) { return calFilter === 'calendar' ? r._cal : r._src === calFilter; });
     items.sort(byDT); CAL_LIST = items;
 
@@ -1374,8 +1394,9 @@ body.dr-lock{overflow:hidden}
     if (!items.length) {
       em.hidden = false; em.textContent = '';
       var box = el('div', 'empty'); box.appendChild(icon('calendar'));
-      var t = el('div'); t.appendChild(el('b', null, 'Nothing scheduled in ' + MONTH_FULL[calM]));
-      t.appendChild(document.createTextNode(calFilter === 'all' ? 'Only upcoming events are listed. Use the arrows to check another month.' : 'No ' + ({ normal: 'Normal Serve Masses', events: 'events', calendar: 'calendar entries' }[calFilter]) + ' this month. Try the All tab.'));
+      var t = el('div'); var sq = $('calSearch').value.trim();
+      t.appendChild(el('b', null, sq ? 'No results for \u201c' + sq + '\u201d' : 'Nothing scheduled in ' + MONTH_FULL[calM]));
+      t.appendChild(document.createTextNode(sq ? 'Nothing matches in ' + MONTH_FULL[calM] + ' ' + calY + '. Clear the search or use the arrows to check another month.' : calFilter === 'all' ? 'Only upcoming events are listed. Use the arrows to check another month.' : 'No ' + ({ normal: 'Normal Serve Masses', events: 'events', calendar: 'calendar entries' }[calFilter]) + ' this month. Try the All tab.'));
       box.appendChild(t); em.appendChild(box);
     } else em.hidden = true;
   }
@@ -1451,6 +1472,7 @@ body.dr-lock{overflow:hidden}
   }
 
   function calGo(n) { calM += n; if (calM < 0) { calM = 11; calY--; } if (calM > 11) { calM = 0; calY++; } renderCal(); }
+  $('calSearch').addEventListener('input', function () { if (DATA) renderCal(); });
   $('calPrev').addEventListener('click', function () { if (DATA) calGo(-1); });
   $('calNext').addEventListener('click', function () { if (DATA) calGo(1); });
   $('calToday').addEventListener('click', function () { if (!DATA) return; var t = parts(DATA.today); calY = t.y; calM = t.m; renderCal(); });
