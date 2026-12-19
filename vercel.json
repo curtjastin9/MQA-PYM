@@ -5,10 +5,11 @@
     { "src": "mqap.html", "use": "@vercel/static" },
     { "src": "**/*.png", "use": "@vercel/static" },
     { "src": "**/*.jpg", "use": "@vercel/static" },
+    { "src": "**/*.webp", "use": "@vercel/static" },
     { "src": "**/*.ico", "use": "@vercel/static" }
   ],
   "routes": [
-    { "src": "/(.*)\\.(png|jpg|ico)", "headers": { "Cache-Control": "public, max-age=3600" }, "continue": true },
+    { "src": "/(.*)\\.(png|jpg|webp|ico)", "headers": { "Cache-Control": "public, max-age=3600" }, "continue": true },
     { "src": "/", "dest": "/mqap.html" },
     { "src": "/(mqap|pym|site)/?", "dest": "/mqap.html" },
     { "src": "/api_bulk\\.php", "dest": "/api_bulk.php" },
