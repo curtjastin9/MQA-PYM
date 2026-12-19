@@ -5,51 +5,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="theme-color" content="#0E2147"/>
 <title>MQAP PYM · Mary Queen of Apostles Parish Youth Ministry</title>
-<meta name="description" content="MQAP-PYM, the Youth Ministry of Mary Queen of Apostles Parish. Faith, friendship and service. See our upcoming events."/>
+<meta name="description" content="MQAP-PYM, the Youth Ministry of Mary Queen of Apostles Parish. Faith, friendship and service. See our upcoming events and servers."/>
 <link rel="icon" type="image/png" href="favicon.png"/>
 <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 <style>
 :root{
   --navy:#0E2147; --navy2:#16346A; --blue:#1F4E8C; --ink:#0F2A55; --bg:#EEF2F8; --line:#E3E9F2;
-  --muted:#5B6B86; --gold:#F5B82E; --radius:18px; --h:clamp(540px,34vw,610px); --sx:13vw;
+  --muted:#5B6B86; --soft:#E9EEF5; --gold:#F5B82E; --radius:18px; --h:clamp(540px,34vw,610px); --sx:13vw;
+  --shadow:0 8px 28px rgba(15,42,85,.08); --shadow-hi:0 16px 36px rgba(15,42,85,.15);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;line-height:1.45}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ic{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ic.fill{fill:currentColor;stroke:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
 
 /* ---------- top strip ---------- */
 .strip{background:var(--navy);color:#fff;font-size:13.5px}
 .strip-in{max-width:1500px;margin:0 auto;padding:0 clamp(16px,5.5vw,92px);height:60px;display:flex;align-items:center;gap:18px}
-.strip .parish{display:flex;align-items:center;gap:14px;opacity:.95}
-.strip .parish i{font-size:30px}
-.strip .sep{width:1px;height:28px;background:rgba(255,255,255,.35)}
-.strip .abbr{font-weight:800;font-size:16.5px;letter-spacing:.2px}
-.strip .tag{margin-left:auto;font-style:italic;opacity:.9}
-.strip .sep2{width:1px;height:28px;background:rgba(255,255,255,.3)}
-.login{display:inline-flex;align-items:center;gap:10px;border:1.5px solid rgba(255,255,255,.55);border-radius:99px;padding:9px 22px;font-weight:600;font-size:14px;transition:.2s}
-.login:hover{background:#fff;color:var(--navy)}
+.strip .parish{display:flex;align-items:center;gap:12px;opacity:.95}
+.strip .parish .ic{font-size:26px;stroke-width:1.6}
+.strip .sep{width:1px;height:26px;background:rgba(255,255,255,.3)}
+.strip .abbr{font-weight:800;font-size:16px;letter-spacing:.3px}
+.strip .tag{margin-left:auto;font-style:italic;opacity:.85}
+.strip .sep2{width:1px;height:26px;background:rgba(255,255,255,.25)}
+.login{display:inline-flex;align-items:center;gap:9px;border:1.5px solid rgba(255,255,255,.5);border-radius:99px;padding:8px 20px;font-weight:600;font-size:14px;transition:.2s}
+.login .ic{font-size:16px}
+.login:hover{background:#fff;color:var(--navy);border-color:#fff}
 
 /* ---------- main nav ---------- */
-.nav-wrap{background:#F4F7FB;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
-.nav-in{max-width:1500px;margin:0 auto;padding:0 clamp(16px,5.5vw,92px);height:94px;display:flex;align-items:center;gap:30px}
+.nav-wrap{background:rgba(244,247,251,.94);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.nav-in{max-width:1500px;margin:0 auto;padding:0 clamp(16px,5.5vw,92px);height:92px;display:flex;align-items:center;gap:30px}
 .brand{display:flex;align-items:center;gap:14px;flex:none}
-.brand img{height:62px;width:auto;display:block;filter:drop-shadow(0 2px 4px rgba(15,42,85,.2))}
-.brand b{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:31px;line-height:1;letter-spacing:.5px;color:var(--ink)}
-.brand span{display:block;font-size:12.5px;line-height:1.25;color:#33466A;margin-top:5px;max-width:200px}
+.brand img{height:60px;width:auto;display:block;filter:drop-shadow(0 2px 4px rgba(15,42,85,.2))}
+.brand b{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:30px;line-height:1;letter-spacing:.4px;color:var(--ink)}
+.brand span{display:block;font-size:12.5px;line-height:1.3;color:#33466A;margin-top:5px;max-width:200px}
 .nav{display:flex;align-items:center;gap:6px;margin:0 auto}
-.nav a,.nav button{display:inline-flex;align-items:center;gap:11px;padding:15px 24px;border-radius:99px;font-weight:600;font-size:16px;color:var(--ink);transition:.2s;white-space:nowrap}
+.nav a,.nav button{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:99px;font-weight:600;font-size:16px;color:var(--ink);transition:background .2s,box-shadow .2s;white-space:nowrap}
 .nav a:hover,.nav button:hover{background:rgba(31,78,140,.1)}
-.nav .on{background:var(--ink);color:#fff;box-shadow:0 6px 16px rgba(15,42,85,.28)}
+.nav .on{background:var(--ink);color:#fff;box-shadow:0 6px 16px rgba(15,42,85,.26)}
 .nav .on:hover{background:var(--ink)}
-.nav i{font-size:19px}
-.icon-btn{width:46px;height:46px;border-radius:50%;background:#E2E8F1;display:grid;place-items:center;font-size:18px;flex:none;transition:.2s}
+.nav .ic{font-size:19px}
+.icon-btn{width:46px;height:46px;border-radius:50%;background:#E2E8F1;display:grid;place-items:center;font-size:19px;flex:none;transition:.2s}
 .icon-btn:hover{background:#d3dcea}
 .burger{display:none}
 
@@ -62,67 +68,112 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .hero-in{max-width:1500px;margin:0 auto;height:100%;padding:0 clamp(16px,5.5vw,92px);display:grid;grid-template-columns:1fr 410px;gap:36px;align-items:center}
 .copy{justify-self:end;width:min(640px,100%);text-align:center;text-shadow:0 2px 18px rgba(5,15,40,.55)}
 .kicker{display:flex;align-items:center;gap:22px;justify-content:center;letter-spacing:.42em;font-size:22px;font-weight:500;opacity:.95}
-.kicker::before,.kicker::after{content:"";height:1px;flex:1;background:rgba(255,255,255,.55);max-width:140px}
+.kicker::before,.kicker::after{content:"";height:1px;flex:1;background:rgba(255,255,255,.5);max-width:140px}
 .copy h1{font-family:'Plus Jakarta Sans',sans-serif;font-style:italic;font-weight:800;font-size:clamp(52px,5.9vw,92px);line-height:1.05;margin:16px 0 22px;letter-spacing:-1px}
 .vals{display:flex;gap:20px;justify-content:center;align-items:center;letter-spacing:.34em;font-size:17px;font-weight:500;text-transform:uppercase}
-.vals i{font-size:6px;opacity:.9;font-style:normal}
-.join{display:inline-flex;align-items:center;gap:14px;margin-top:34px;border:1.5px solid rgba(255,255,255,.85);border-radius:99px;padding:15px 38px;font-size:17px;font-weight:600;transition:.2s;text-shadow:none}
+.vals i{width:5px;height:5px;border-radius:50%;background:var(--gold);display:block}
+.join{display:inline-flex;align-items:center;gap:14px;margin-top:34px;border:1.5px solid rgba(255,255,255,.85);border-radius:99px;padding:15px 36px;font-size:17px;font-weight:600;transition:.2s;text-shadow:none}
 .join:hover{background:#fff;color:var(--navy)}
 
 /* ---------- upcoming events card ---------- */
 .card{background:#fff;color:var(--ink);border-radius:22px;box-shadow:0 24px 60px rgba(5,15,40,.38);overflow:hidden;display:flex;flex-direction:column;max-height:calc(var(--h) - 80px);scroll-margin-top:110px}
 .card-h{display:flex;align-items:center;gap:12px;padding:20px 24px 12px}
-.card-h > i{font-size:26px;color:var(--ink)}
+.card-h > .ic{font-size:25px}
 .card-h h2{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:20px;letter-spacing:-.2px;white-space:nowrap}
 .card-h button{margin-left:auto;white-space:nowrap;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
 .card-h button:hover{color:var(--blue)}
 .tabs{display:flex;gap:8px;padding:6px 22px 14px}
-.tab{padding:11px 17px;border-radius:99px;background:#E9EEF5;font-size:13px;font-weight:700;color:#33466A;transition:.2s;white-space:nowrap}
+.tab{padding:10px 16px;border-radius:99px;background:var(--soft);font-size:13px;font-weight:700;color:#33466A;transition:.2s;white-space:nowrap}
 .tab:hover{background:#dde5f0}
 .tab[aria-selected=true]{background:var(--ink);color:#fff}
 .list{list-style:none;overflow-y:auto;padding:0 22px 14px;flex:1;min-height:0}
 .ev{border-top:1px solid var(--line)}
 .ev:first-child{border-top:0}
 .ev-btn{width:100%;display:flex;align-items:center;gap:16px;text-align:left;padding:14px 0;border-radius:12px}
-.ev-date{flex:none;width:58px;height:58px;border-radius:12px;background:#E9EEF5;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
-.ev-date small{font-size:11.5px;font-weight:700;letter-spacing:.4px;color:#33466A}
+.ev-date{flex:none;width:58px;height:58px;border-radius:12px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ev-date small{font-size:11.5px;font-weight:700;letter-spacing:.5px;color:#33466A}
 .ev-date b{font-family:'Plus Jakarta Sans',sans-serif;font-size:25px;font-weight:800;margin-top:3px}
 .ev-main{flex:1;min-width:0}
 .ev-main b{display:block;font-size:17px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
 .ev-main span{display:block;font-size:14px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
 .badge{font-style:normal;display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;border-radius:99px;padding:2px 8px;margin-left:8px;vertical-align:2px;background:#FEF3C7;color:#B45309}
 .badge.soon{background:#DBEAFE;color:#1D4ED8}
-.chev{flex:none;font-size:15px;color:var(--ink);transition:transform .2s}
+.chev{flex:none;font-size:16px;color:var(--ink);transition:transform .2s}
 .ev-btn[aria-expanded=true] .chev{transform:rotate(90deg)}
-.ev-more{display:none;padding:0 0 14px 74px;font-size:13.5px;color:#33466A;line-height:1.7}
+.ev-more{display:none;padding:0 0 14px 74px;font-size:13.5px;color:#33466A;line-height:1.8}
 .ev-more.open{display:block}
-.ev-more i{width:18px;color:var(--blue)}
-.chip{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;background:#E9EEF5;border-radius:99px;padding:3px 11px;color:#33466A}
+.ev-more div{display:flex;align-items:center;gap:8px}
+.ev-more .ic{color:var(--blue);font-size:15px}
+.chip{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;background:var(--soft);border-radius:99px;padding:3px 11px;color:#33466A}
 .state{padding:26px 8px 30px;text-align:center;color:var(--muted);font-size:14.5px}
-.state i{display:block;font-size:30px;margin-bottom:10px;color:#9FB1CE}
+.state .ic{display:block;font-size:34px;margin:0 auto 10px;color:#9FB1CE;stroke-width:1.5}
 .state button{margin-top:12px;padding:9px 20px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:13.5px}
 .sk{height:58px;border-radius:12px;margin:14px 0;background:linear-gradient(90deg,#EDF1F7 25%,#F6F8FB 50%,#EDF1F7 75%);background-size:200% 100%;animation:sh 1.2s infinite}
 @keyframes sh{to{background-position:-200% 0}}
 
-/* ---------- section cards ---------- */
+/* ---------- home section cards ---------- */
 .feat-wrap{max-width:1500px;margin:0 auto;padding:34px clamp(16px,3.4vw,56px) 0}
-.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
-.f{display:flex;align-items:center;gap:22px;background:#fff;border-radius:18px;padding:26px 26px;box-shadow:0 8px 28px rgba(15,42,85,.08);text-align:left;transition:.2s}
-.f:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(15,42,85,.14)}
-.f > i{font-size:50px;color:var(--ink);flex:none;width:64px;text-align:center}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.f{display:flex;align-items:center;gap:18px;background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);text-align:left;transition:transform .2s,box-shadow .2s;border:1px solid rgba(227,233,242,.8)}
+.f:hover{transform:translateY(-3px);box-shadow:var(--shadow-hi)}
+.f:hover .go{background:var(--ink);color:#fff}
+.f .tile{flex:none;width:60px;height:60px;border-radius:16px;background:linear-gradient(145deg,#E9EEF5,#DCE6F4);display:grid;place-items:center;font-size:28px;color:var(--ink)}
 .f div{flex:1;min-width:0}
-.f b{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800}
-.f div span{display:block;font-size:14.5px;color:var(--muted);margin-top:6px;line-height:1.4}
-.go{flex:none;width:40px;height:40px;border-radius:50%;background:#E2E8F1;display:grid;place-items:center;font-size:14px}
+.f b{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800}
+.f div span{display:block;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.4}
+.go{flex:none;width:38px;height:38px;border-radius:50%;background:#E2E8F1;display:grid;place-items:center;font-size:15px;transition:.2s}
+
+/* ---------- servers view ---------- */
+.sv-hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(120deg,#0E2147 0%,#16346A 100%);color:#fff}
+.sv-hero img{position:absolute;z-index:-1;right:0;top:-30%;height:170%;width:auto;max-width:none;opacity:.22;-webkit-mask-image:linear-gradient(270deg,#000 15%,transparent 85%);mask-image:linear-gradient(270deg,#000 15%,transparent 85%)}
+.sv-hero-in{max-width:1500px;margin:0 auto;padding:44px clamp(16px,5.5vw,92px) 66px}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;opacity:.85;transition:.2s;padding:6px 0}
+.back:hover{opacity:1}
+.sv-hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(34px,4vw,50px);letter-spacing:-.6px;margin-top:14px;line-height:1.1}
+.sv-hero p{margin-top:10px;font-size:17px;opacity:.85;max-width:560px}
+.sv-wrap{max-width:1500px;margin:-36px auto 0;padding:0 clamp(16px,3.4vw,56px);position:relative}
+.sv-panel{background:#fff;border-radius:22px;box-shadow:0 18px 48px rgba(15,42,85,.12);border:1px solid rgba(227,233,242,.9);overflow:hidden}
+.sv-tools{display:flex;gap:16px;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.sc{flex:none;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;background:var(--soft);font-size:13.5px;font-weight:700;color:#33466A;transition:.2s;white-space:nowrap}
+.sc:hover{background:#dde5f0}
+.sc em{font-style:normal;font-size:12px;font-weight:700;min-width:22px;text-align:center;padding:1px 7px;border-radius:99px;background:rgba(15,42,85,.1)}
+.sc[aria-pressed=true]{background:var(--ink);color:#fff}
+.sc[aria-pressed=true] em{background:rgba(255,255,255,.22)}
+.search{position:relative;flex:0 1 280px;min-width:200px}
+.search .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:17px;color:#7D8DA8;pointer-events:none}
+.search input{width:100%;height:44px;border-radius:99px;border:1.5px solid var(--line);background:#F6F8FB;padding:0 16px 0 42px;font-size:14.5px;outline:0;transition:.2s}
+.search input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(31,78,140,.12)}
+.sv-body{padding:8px 24px 28px;min-height:260px}
+.grp{margin-top:22px}
+.grp-h{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:12px}
+.grp-h .tile{width:42px;height:42px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:20px;flex:none}
+.grp-h h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;font-weight:800;letter-spacing:-.2px;line-height:1.2}
+.grp-h .meta{font-size:13.5px;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:2px}
+.grp-h .meta span{display:inline-flex;align-items:center;gap:6px}
+.grp-h .meta .ic{font-size:14px;color:var(--blue)}
+.grp-h .count{margin-left:auto;font-size:13px;font-weight:700;background:var(--soft);color:#33466A;border-radius:99px;padding:6px 14px}
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;list-style:none}
+.srv{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;transition:border-color .2s,box-shadow .2s,transform .2s}
+.srv:hover{border-color:#C9D6EA;box-shadow:0 6px 18px rgba(15,42,85,.08);transform:translateY(-1px)}
+.av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:16px;letter-spacing:.3px}
+.av.c0{background:#DCE6F6;color:#1F4E8C}.av.c1{background:#D9EEF0;color:#0F6B76}.av.c2{background:#FCEFCB;color:#9A6200}
+.av.c3{background:#E6E3F7;color:#4B3FA0}.av.c4{background:#F9DFE3;color:#A3344A}.av.c5{background:#DDF0E1;color:#2B7A45}
+.srv .txt b{display:block;font-size:15.5px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.srv .txt span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.srv .txt{min-width:0}
+.none{font-size:14px;color:var(--muted);padding:6px 2px 4px}
+.sv-note{max-width:1500px;margin:14px auto 0;padding:0 clamp(16px,3.4vw,56px);font-size:13px;color:var(--muted);text-align:center}
 
 /* ---------- footer ---------- */
 footer{margin-top:84px;position:relative;color:#fff;background:var(--navy)}
-footer svg{position:absolute;left:0;right:0;top:-58px;width:100%;height:60px;display:block}
+footer svg.wave{position:absolute;left:0;right:0;top:-58px;width:100%;height:60px;display:block}
 .foot-in{max-width:1500px;margin:0 auto;padding:30px clamp(16px,5.5vw,92px) 34px;display:flex;align-items:center;justify-content:center;gap:34px;position:relative}
 .foot-in .t{display:flex;align-items:center;gap:30px;flex:1;justify-content:center;letter-spacing:.14em;font-size:17px}
-.foot-in .t::before,.foot-in .t::after{content:"";height:1px;flex:1;background:rgba(255,255,255,.45);max-width:320px}
+.foot-in .t::before,.foot-in .t::after{content:"";height:1px;flex:1;background:rgba(255,255,255,.4);max-width:320px}
 .soc{display:flex;gap:18px;font-size:28px}
-.soc button{opacity:.95;transition:.2s}.soc button:hover{transform:translateY(-2px);opacity:1}
+.soc button{opacity:.9;transition:.2s;display:grid;place-items:center}.soc button:hover{transform:translateY(-2px);opacity:1}
 
 /* ---------- toast ---------- */
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--navy);color:#fff;padding:13px 24px;border-radius:99px;font-size:14.5px;font-weight:600;box-shadow:0 12px 30px rgba(5,15,40,.35);opacity:0;pointer-events:none;transition:.3s;z-index:60;display:flex;gap:10px;align-items:center}
@@ -136,6 +187,7 @@ footer svg{position:absolute;left:0;right:0;top:-58px;width:100%;height:60px;dis
   .brand span{display:none}
   .feat{grid-template-columns:repeat(2,1fr)}
   .strip .tag{display:none}
+  .srv-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:1060px){
   :root{--h:auto}
@@ -152,10 +204,10 @@ footer svg{position:absolute;left:0;right:0;top:-58px;width:100%;height:60px;dis
 }
 @media (max-width:900px){
   .burger{display:grid;margin-left:auto}
-  .nav{position:absolute;left:0;right:0;top:94px;background:#F4F7FB;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:10px 16px 16px;margin:0;display:none;box-shadow:0 18px 30px rgba(15,42,85,.12)}
+  .nav{position:absolute;left:0;right:0;top:92px;background:#F4F7FB;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:10px 16px 16px;margin:0;display:none;box-shadow:0 18px 30px rgba(15,42,85,.12)}
   .nav.open{display:flex}
   .nav a,.nav button{justify-content:flex-start;padding:15px 20px}
-  .nav-in > .icon-btn.search{display:none}
+  .nav-in > .icon-btn.search-btn{display:none}
   .strip .parish span{display:none}
   .strip .sep{display:none}
 }
@@ -163,111 +215,172 @@ footer svg{position:absolute;left:0;right:0;top:-58px;width:100%;height:60px;dis
   .strip-in{height:54px}.strip .abbr{font-size:15px}
   .nav-in{height:76px}.nav{top:76px}.brand img{height:50px}.brand b{font-size:25px}
   .feat{grid-template-columns:1fr;gap:14px}
-  .f{padding:20px}.f > i{font-size:40px;width:52px}
+  .f{padding:18px}.f .tile{width:54px;height:54px;font-size:25px}
   .copy h1{font-size:clamp(46px,14vw,62px)}
   .kicker{gap:14px;font-size:15px}
   .foot-in{flex-direction:column;gap:18px}.foot-in .t{font-size:13px;letter-spacing:.08em;gap:14px;text-align:center}.foot-in .t::before,.foot-in .t::after{display:none}
   .ev-more{padding-left:0}
-  .card-h{gap:9px}.card-h h2{font-size:18px}.card-h button{font-size:11.5px;gap:5px}.card-h > i{font-size:22px}
+  .card-h{gap:9px}.card-h h2{font-size:18px}.card-h button{font-size:11.5px;gap:5px}.card-h > .ic{font-size:22px}
   .tabs{overflow-x:auto;padding:6px 16px 12px;gap:6px}
   .tab{padding:10px 12px;font-size:12px}
   .card-h{padding:18px 16px 10px}.list{padding:0 16px 12px}
+  .sv-hero-in{padding:30px 16px 60px}.sv-hero p{font-size:15.5px}
+  .sv-tools{padding:16px}.search{flex:1 1 100%}
+  .sv-body{padding:4px 16px 22px}
+  .srv-grid{grid-template-columns:1fr}
+  .grp-h .count{margin-left:56px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
+<!-- icon sprite (no external icon font needed) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-church" viewBox="0 0 24 24"><path d="M12 1.8v4.4M10 3.6h4"/><path d="M12 6.2 6.5 10.5V21h11V10.5z"/><path d="M2.5 21h19M10 21v-4.2a2 2 0 0 1 4 0V21"/><path d="M6.5 13.5 2.5 16v5M17.5 13.5l4 2.5v5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5.5h4V20"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+    <symbol id="i-calendar-x" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M10 13.5l4 4M14 13.5l-4 4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.7"/><path d="M17.8 14c2.5.1 3.9 1.9 3.9 4.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5.1 8.5 1.6 2-1.5 5-2 8.5-1.6V5C17 4.6 14 5 12 6.5zM12 6.5v13"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s7-6.2 7-11.8a7 7 0 0 0-14 0c0 5.6 7 11.8 7 11.8z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.1"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="M12 3v18M6 8h12"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M13.6 21v-7.6h2.6l.5-3.1h-3.1V8.4c0-.9.4-1.6 1.7-1.6h1.5V4.1c-.3 0-1.2-.2-2.3-.2-2.4 0-4 1.4-4 4.1v2.3H7.7v3.1h2.8V21z"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M19.3 5.4A16.5 16.5 0 0 0 15.2 4l-.5 1a15 15 0 0 0-5.4 0l-.5-1a16.5 16.5 0 0 0-4.1 1.4C2 9.200 1.300 12.900 1.700 16.500a16.600 16.600 0 0 0 5 2.500l1.100-1.700a10.800 10.800 0 0 1-1.700-.8l.4-.3a11.800 11.800 0 0 0 10.100 0l.4.300c-.5.300-1.100.6-1.700.8l1.100 1.700a16.600 16.600 0 0 0 5-2.500c.5-4.200-.8-7.800-3-11.100zM8.700 14.400c-1 0-1.800-.9-1.800-2s.8-2 1.800-2 1.800.9 1.800 2-.8 2-1.800 2zm6.600 0c-1 0-1.800-.9-1.800-2s.8-2 1.800-2 1.800.9 1.800 2-.8 2-1.800 2z"/></symbol>
+  </defs>
+</svg>
+
 <!-- top strip -->
 <div class="strip">
   <div class="strip-in">
-    <div class="parish"><i class="fa-solid fa-church"></i><span>Mary Queen of Apostles Parish</span></div>
+    <div class="parish"><svg class="ic"><use href="#i-church"/></svg><span>Mary Queen of Apostles Parish</span></div>
     <div class="sep"></div>
     <div class="abbr">MQAP-PYM</div>
     <div class="tag">Youth in Christ, for a Greater Purpose.</div>
     <div class="sep2"></div>
-    <a class="login" href="https://pymattendancesystem-delta.vercel.app/login.php"><i class="fa-solid fa-user"></i> Login</a>
+    <a class="login" href="https://pymattendancesystem-delta.vercel.app/login.php"><svg class="ic"><use href="#i-user"/></svg> Login</a>
   </div>
 </div>
 
 <!-- main nav -->
 <div class="nav-wrap">
   <div class="nav-in">
-    <a class="brand" href="mqap" aria-label="MQAP-PYM home">
+    <a class="brand" href="#top" id="brand" aria-label="MQAP-PYM home">
       <img src="logo-hd.png" alt="PYM logo" width="56" height="64" decoding="async"/>
       <div><b>MQAP-PYM</b><span>Mary Queen of Apostles Parish Youth Ministry</span></div>
     </a>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="#top" class="on" id="navHome"><i class="fa-solid fa-house"></i> Home</a>
-      <a href="#events" id="navEvents"><i class="fa-regular fa-calendar-days"></i> Events</a>
-      <button type="button" data-soon="Servers"><i class="fa-solid fa-user-group"></i> Servers</button>
-      <button type="button" data-soon="Resources"><i class="fa-solid fa-book-open"></i> Resources</button>
-      <button type="button" data-soon="About Us"><i class="fa-solid fa-circle-info"></i> About Us</button>
+      <a href="#top" class="on" id="navHome" aria-current="page"><svg class="ic"><use href="#i-house"/></svg> Home</a>
+      <a href="#events" id="navEvents"><svg class="ic"><use href="#i-calendar"/></svg> Events</a>
+      <a href="#servers" id="navServers"><svg class="ic"><use href="#i-users"/></svg> Servers</a>
+      <button type="button" data-soon="Resources"><svg class="ic"><use href="#i-book"/></svg> Resources</button>
+      <button type="button" data-soon="About Us"><svg class="ic"><use href="#i-info"/></svg> About Us</button>
     </nav>
-    <button type="button" class="icon-btn search" data-soon="Search" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
-    <button type="button" class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i class="fa-solid fa-bars"></i></button>
+    <button type="button" class="icon-btn search-btn" data-soon="Search" aria-label="Search"><svg class="ic"><use href="#i-search"/></svg></button>
+    <button type="button" class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ic"><use href="#i-menu"/></svg></button>
   </div>
 </div>
 
-<!-- hero -->
-<header class="hero" id="top">
-  <picture>
-    <source type="image/webp" srcset="mary-bg.webp"/>
-    <img class="bg" src="mary-bg.jpg" alt="" width="2048" height="1365" fetchpriority="high" decoding="async"/>
-  </picture>
-  <div class="hero-in">
-    <div class="copy">
-      <div class="kicker">MQAP-PYM</div>
-      <h1>Youth Ministry</h1>
-      <div class="vals"><span>Faith</span><i class="fa-solid fa-circle"></i><span>Friendship</span><i class="fa-solid fa-circle"></i><span>Service</span></div>
-      <button type="button" class="join" data-soon="Join Our Community">Join Our Community <i class="fa-solid fa-arrow-right"></i></button>
+<!-- ================= HOME VIEW ================= -->
+<div id="viewHome">
+  <header class="hero" id="top">
+    <picture>
+      <source type="image/webp" srcset="mary-bg.webp"/>
+      <img class="bg" src="mary-bg.jpg" alt="" width="2048" height="1365" fetchpriority="high" decoding="async"/>
+    </picture>
+    <div class="hero-in">
+      <div class="copy">
+        <div class="kicker">MQAP-PYM</div>
+        <h1>Youth Ministry</h1>
+        <div class="vals"><span>Faith</span><i></i><span>Friendship</span><i></i><span>Service</span></div>
+        <button type="button" class="join" data-soon="Join Our Community">Join Our Community <svg class="ic"><use href="#i-arrow-right"/></svg></button>
+      </div>
+
+      <section class="card" id="events" aria-labelledby="evTitle">
+        <div class="card-h">
+          <svg class="ic"><use href="#i-calendar"/></svg>
+          <h2 id="evTitle">Upcoming Events</h2>
+          <button type="button" id="viewAll"><span id="viewAllTxt">View All Events</span> <svg class="ic"><use href="#i-arrow-right"/></svg></button>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Event type">
+          <button class="tab" role="tab" data-tab="normal" aria-selected="false">Normal Server</button>
+          <button class="tab" role="tab" data-tab="events" aria-selected="true">Events</button>
+          <button class="tab" role="tab" data-tab="calendar" aria-selected="false">General Calendar</button>
+        </div>
+        <ul class="list" id="list" aria-live="polite"></ul>
+      </section>
     </div>
+  </header>
 
-    <section class="card" id="events" aria-labelledby="evTitle">
-      <div class="card-h">
-        <i class="fa-regular fa-calendar-days"></i>
-        <h2 id="evTitle">Upcoming Events</h2>
-        <button type="button" id="viewAll">View All Events <i class="fa-solid fa-arrow-right"></i></button>
+  <main class="feat-wrap">
+    <div class="feat">
+      <a class="f" href="#events" id="fEvents"><span class="tile"><svg class="ic"><use href="#i-calendar"/></svg></span><div><b>Events</b><span>View upcoming events and activities.</span></div><span class="go"><svg class="ic"><use href="#i-arrow-right"/></svg></span></a>
+      <a class="f" href="#servers"><span class="tile"><svg class="ic"><use href="#i-users"/></svg></span><div><b>Servers</b><span>Check serving schedules and assignments.</span></div><span class="go"><svg class="ic"><use href="#i-arrow-right"/></svg></span></a>
+      <button type="button" class="f" data-soon="Resources"><span class="tile"><svg class="ic"><use href="#i-book"/></svg></span><div><b>Resources</b><span>Access forms, guides, and other materials.</span></div><span class="go"><svg class="ic"><use href="#i-arrow-right"/></svg></span></button>
+      <button type="button" class="f" data-soon="About Us"><span class="tile"><svg class="ic"><use href="#i-info"/></svg></span><div><b>About Us</b><span>Learn more about our youth ministry and mission.</span></div><span class="go"><svg class="ic"><use href="#i-arrow-right"/></svg></span></button>
+    </div>
+  </main>
+</div>
+
+<!-- ================= SERVERS VIEW ================= -->
+<div id="viewServers" hidden>
+  <header class="sv-hero">
+    <img src="mary-bg.jpg" alt="" width="2048" height="1365" decoding="async"/>
+    <div class="sv-hero-in">
+      <a class="back" href="#top"><svg class="ic"><use href="#i-arrow-left"/></svg> Back to Home</a>
+      <h1>Servers</h1>
+      <p>Who is serving at each Mass. Find your schedule and your fellow servers.</p>
+    </div>
+  </header>
+
+  <main class="sv-wrap">
+    <section class="sv-panel" aria-labelledby="svTitle">
+      <h2 class="sr" id="svTitle">Server list</h2>
+      <div class="sv-tools">
+        <div class="chips" id="svChips" role="group" aria-label="Filter by Mass"></div>
+        <label class="search">
+          <span class="sr">Search servers</span>
+          <svg class="ic"><use href="#i-search"/></svg>
+          <input type="search" id="svSearch" placeholder="Search name or role" autocomplete="off"/>
+        </label>
       </div>
-      <div class="tabs" role="tablist" aria-label="Event type">
-        <button class="tab" role="tab" data-tab="normal" aria-selected="false">Normal Server</button>
-        <button class="tab" role="tab" data-tab="events" aria-selected="true">Events</button>
-        <button class="tab" role="tab" data-tab="calendar" aria-selected="false">General Calendar</button>
-      </div>
-      <ul class="list" id="list" aria-live="polite"></ul>
+      <div class="sv-body" id="svBody" aria-live="polite"></div>
     </section>
-  </div>
-</header>
-
-<!-- sections -->
-<main class="feat-wrap">
-  <div class="feat">
-    <a class="f" href="#events" id="fEvents"><i class="fa-regular fa-calendar-days"></i><div><b>Events</b><span>View upcoming events and activities.</span></div><span class="go"><i class="fa-solid fa-arrow-right"></i></span></a>
-    <button type="button" class="f" data-soon="Servers"><i class="fa-solid fa-user-group"></i><div><b>Servers</b><span>Check serving schedules and assignments.</span></div><span class="go"><i class="fa-solid fa-arrow-right"></i></span></button>
-    <button type="button" class="f" data-soon="Resources"><i class="fa-solid fa-book-open"></i><div><b>Resources</b><span>Access forms, guides, and other materials.</span></div><span class="go"><i class="fa-solid fa-arrow-right"></i></span></button>
-    <button type="button" class="f" data-soon="About Us"><i class="fa-solid fa-circle-info"></i><div><b>About Us</b><span>Learn more about MQA-PYM.</span></div><span class="go"><i class="fa-solid fa-arrow-right"></i></span></button>
-  </div>
-</main>
+  </main>
+  <p class="sv-note">Schedules may change. Please check with your coordinator for last-minute updates.</p>
+</div>
 
 <footer>
-  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 -6 480 -6 720 26 S 1200 66 1440 14 L1440 60 L0 60 Z" fill="#0E2147"/></svg>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 -6 480 -6 720 26 S 1200 66 1440 14 L1440 60 L0 60 Z" fill="#0E2147"/></svg>
   <div class="foot-in">
     <div class="t">Mary Queen of Apostles Parish Youth Ministry</div>
     <div class="soc">
-      <button type="button" data-soon="Facebook" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></button>
-      <button type="button" data-soon="YouTube" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></button>
-      <button type="button" data-soon="Discord" aria-label="Discord"><i class="fa-brands fa-discord"></i></button>
+      <button type="button" data-soon="Facebook" aria-label="Facebook"><svg class="ic fill"><use href="#i-facebook"/></svg></button>
+      <button type="button" data-soon="YouTube" aria-label="YouTube"><svg class="ic fill"><use href="#i-youtube"/></svg></button>
+      <button type="button" data-soon="Discord" aria-label="Discord"><svg class="ic fill"><use href="#i-discord"/></svg></button>
     </div>
   </div>
 </footer>
 
-<div class="toast" id="toast" role="status"><i class="fa-regular fa-clock"></i><span id="toastTxt">Coming soon</span></div>
+<div class="toast" id="toast" role="status"><svg class="ic"><use href="#i-clock"/></svg><span id="toastTxt">Coming soon</span></div>
 
 <noscript><p style="text-align:center;padding:20px">Please turn on JavaScript to see the upcoming events.</p></noscript>
 
 <script>
 (function () {
   var API = 'api_bulk.php?action=site_upcoming';
+  var API_SERVERS = 'api_bulk.php?action=site_servers';
   var $ = function (id) { return document.getElementById(id); };
   var MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
   var MONTH_FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -275,7 +388,12 @@ footer svg{position:absolute;left:0;right:0;top:-58px;width:100%;height:60px;dis
   var DATA = null, tab = 'events', expanded = false, firstLoad = true;
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function icon(cls) { var i = document.createElement('i'); i.className = cls; return i; }
+  function icon(name, extra) {
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('class', 'ic' + (extra ? ' ' + extra : ''));
+    var u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    u.setAttribute('href', '#i-' + name); s.appendChild(u); return s;
+  }
   function parts(ymd) { var p = String(ymd).split('-'); return { y: +p[0], m: +p[1] - 1, d: +p[2] }; }
   function dayDiff(ymd, today) {
     var a = parts(ymd), b = parts(today);
@@ -289,6 +407,10 @@ footer svg{position:absolute;left:0;right:0;top:-58px;width:100%;height:60px;dis
   function longDate(ymd) {
     var p = parts(ymd), dow = new Date(Date.UTC(p.y, p.m, p.d)).getUTCDay();
     return DAYS[dow] + ', ' + MONTH_FULL[p.m] + ' ' + p.d + ', ' + p.y;
+  }
+  function shortDate(ymd) {
+    var p = parts(ymd), dow = new Date(Date.UTC(p.y, p.m, p.d)).getUTCDay();
+    return DAYS[dow].slice(0, 3) + ', ' + MONTH_FULL[p.m].slice(0, 3) + ' ' + p.d;
   }
 
   /* ---- toast for sections that are not built yet ---- */
@@ -308,13 +430,34 @@ footer svg{position:absolute;left:0;right:0;top:-58px;width:100%;height:60px;dis
   $('burger').addEventListener('click', function () {
     var o = $('nav').classList.toggle('open'); this.setAttribute('aria-expanded', o ? 'true' : 'false');
   });
-  ['navHome', 'navEvents', 'fEvents'].forEach(function (id) {
-    $(id).addEventListener('click', function () {
-      closeMenu();
-      $('navHome').classList.toggle('on', id === 'navHome');
-      $('navEvents').classList.toggle('on', id !== 'navHome');
+
+  /* ---- views: Home / Servers (hash based, so the back button works) ---- */
+  var serversLoaded = false;
+  function setActive(id) {
+    ['navHome', 'navEvents', 'navServers'].forEach(function (n) {
+      var a = $(n), on = n === id;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-  });
+  }
+  function route(initial) {
+    var h = (location.hash || '').replace('#', '');
+    closeMenu();
+    if (h === 'servers') {
+      $('viewHome').hidden = true; $('viewServers').hidden = false;
+      setActive('navServers'); document.title = 'Servers · MQAP PYM';
+      if (!serversLoaded) loadServers();
+      window.scrollTo(0, 0);
+    } else {
+      var wasServers = !$('viewServers').hidden;
+      $('viewServers').hidden = true; $('viewHome').hidden = false;
+      document.title = 'MQAP PYM · Mary Queen of Apostles Parish Youth Ministry';
+      setActive(h === 'events' ? 'navEvents' : 'navHome');
+      if (h === 'events') { var c = $('events'); if (c) c.scrollIntoView({ block: 'start' }); }
+      else if (wasServers || !initial) window.scrollTo(0, 0);
+    }
+  }
+  window.addEventListener('hashchange', function () { route(false); });
 
   /* ---- events card ---- */
   function render() {
@@ -323,12 +466,12 @@ footer svg{position:absolute;left:0;right:0;top:-58px;width:100%;height:60px;dis
     var rows = DATA[tab] || [];
     if (!rows.length) {
       var li = el('li', 'state');
-      li.appendChild(icon('fa-regular fa-calendar'));
+      li.appendChild(icon('calendar'));
       li.appendChild(el('div', null, tab === 'normal' ? 'No Normal Serve schedule yet.' : 'No upcoming events yet. Please check back soon!'));
       list.appendChild(li); $('viewAll').style.visibility = 'hidden'; return;
     }
     var shown = expanded ? rows : rows.slice(0, 3);
-    shown.forEach(function (r, idx) {
+    shown.forEach(function (r) {
       var li = el('li', 'ev');
       var btn = el('button', 'ev-btn'); btn.type = 'button'; btn.setAttribute('aria-expanded', 'false');
 
@@ -346,13 +489,12 @@ footer svg{position:absolute;left:0;right:0;top:-58px;width:100%;height:60px;dis
       else if (r.kind === 'normal') sub.push('Normal Serve');
       if (sub.length) main.appendChild(el('span', null, sub.join(' · ')));
 
-      btn.appendChild(dd); btn.appendChild(main); btn.appendChild(icon('fa-solid fa-chevron-right chev'));
+      btn.appendChild(dd); btn.appendChild(main); btn.appendChild(icon('chevron', 'chev'));
 
       var more = el('div', 'ev-more');
-      var l1 = el('div'); l1.appendChild(icon('fa-regular fa-calendar')); l1.appendChild(document.createTextNode(' ' + longDate(r.date)));
-      more.appendChild(l1);
-      if (r.time) { var l2 = el('div'); l2.appendChild(icon('fa-regular fa-clock')); l2.appendChild(document.createTextNode(' ' + fmtTime(r.time))); more.appendChild(l2); }
-      if (r.location) { var l3 = el('div'); l3.appendChild(icon('fa-solid fa-location-dot')); l3.appendChild(document.createTextNode(' ' + r.location)); more.appendChild(l3); }
+      var l1 = el('div'); l1.appendChild(icon('calendar')); l1.appendChild(el('span', null, longDate(r.date))); more.appendChild(l1);
+      if (r.time) { var l2 = el('div'); l2.appendChild(icon('clock')); l2.appendChild(el('span', null, fmtTime(r.time))); more.appendChild(l2); }
+      if (r.location) { var l3 = el('div'); l3.appendChild(icon('pin')); l3.appendChild(el('span', null, r.location)); more.appendChild(l3); }
       if (r.category) more.appendChild(el('span', 'chip', r.category));
 
       btn.addEventListener('click', function () {
@@ -362,7 +504,7 @@ footer svg{position:absolute;left:0;right:0;top:-58px;width:100%;height:60px;dis
       li.appendChild(btn); li.appendChild(more); list.appendChild(li);
     });
     $('viewAll').style.visibility = rows.length > 3 || expanded ? 'visible' : 'hidden';
-    $('viewAll').firstChild.nodeValue = expanded ? 'Show Less ' : 'View All Events ';
+    $('viewAllTxt').textContent = expanded ? 'Show Less' : 'View All Events';
   }
 
   function setTab(name) {
@@ -379,7 +521,7 @@ footer svg{position:absolute;left:0;right:0;top:-58px;width:100%;height:60px;dis
   }
   function fail() {
     var l = $('list'); l.textContent = '';
-    var li = el('li', 'state'); li.appendChild(icon('fa-solid fa-triangle-exclamation'));
+    var li = el('li', 'state'); li.appendChild(icon('warn'));
     li.appendChild(el('div', null, 'Could not load the events right now.'));
     var b = el('button', null, 'Try again'); b.type = 'button'; b.addEventListener('click', load);
     li.appendChild(b); l.appendChild(li);
@@ -400,7 +542,107 @@ footer svg{position:absolute;left:0;right:0;top:-58px;width:100%;height:60px;dis
       })
       .catch(fail);
   }
+
+  /* ---- servers view (names and roles only; no attendance status is ever requested or shown) ---- */
+  var SV = null, svSel = 'all';
+  function initials(name) {
+    var w = String(name).replace(/[^\p{L}\p{N}\s.'-]/gu, '').trim().split(/\s+/);
+    var a = (w[0] || '?').charAt(0), b = w.length > 1 ? w[w.length - 1].charAt(0) : '';
+    return (a + b).toUpperCase();
+  }
+  function hue(id, name) {
+    var s = String(id) + String(name), h = 0;
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return h % 6;
+  }
+  function slotLabel(s) { return s.name; }
+
+  function svChips() {
+    var box = $('svChips'); box.textContent = '';
+    var total = SV.slots.reduce(function (n, s) { return n + s.servers.length; }, 0);
+    function chip(key, label, n) {
+      var b = el('button', 'sc'); b.type = 'button'; b.setAttribute('aria-pressed', svSel === key ? 'true' : 'false');
+      b.appendChild(document.createTextNode(label)); b.appendChild(el('em', null, String(n)));
+      b.addEventListener('click', function () { svSel = key; svChips(); svRender(); });
+      box.appendChild(b);
+    }
+    chip('all', 'All', total);
+    SV.slots.forEach(function (s) { chip(String(s.id), slotLabel(s), s.servers.length); });
+  }
+
+  function svRender() {
+    var body = $('svBody'); body.textContent = '';
+    var q = $('svSearch').value.trim().toLowerCase();
+    var slots = SV.slots.filter(function (s) { return svSel === 'all' || String(s.id) === svSel; });
+    var shown = 0;
+    slots.forEach(function (s) {
+      var list = s.servers.filter(function (m) {
+        return !q || (m.name + ' ' + (m.role || '')).toLowerCase().indexOf(q) !== -1;
+      });
+      if (q && !list.length) return;
+      shown += list.length;
+      var g = el('section', 'grp');
+      var h = el('div', 'grp-h');
+      var tile = el('span', 'tile'); tile.appendChild(icon('church')); h.appendChild(tile);
+      var ttl = el('div'); ttl.appendChild(el('h3', null, s.name));
+      var meta = el('div', 'meta');
+      var m1 = el('span'); m1.appendChild(icon('clock'));
+      m1.appendChild(document.createTextNode(DAYS[s.dow] + (s.time ? ' · ' + fmtTime(s.time) : ''))); meta.appendChild(m1);
+      if (s.next_date) { var m2 = el('span'); m2.appendChild(icon('calendar')); m2.appendChild(document.createTextNode('Next: ' + shortDate(s.next_date))); meta.appendChild(m2); }
+      ttl.appendChild(meta); h.appendChild(ttl);
+      h.appendChild(el('span', 'count', list.length + (list.length === 1 ? ' server' : ' servers')));
+      g.appendChild(h);
+      if (!list.length) g.appendChild(el('p', 'none', 'No servers assigned yet.'));
+      else {
+        var ul = el('ul', 'srv-grid');
+        list.forEach(function (m) {
+          var li = el('li', 'srv');
+          li.appendChild(el('span', 'av c' + hue(m.id, m.name), initials(m.name)));
+          var t = el('div', 'txt'); t.appendChild(el('b', null, m.name));
+          if (m.role) t.appendChild(el('span', null, m.role));
+          li.appendChild(t); ul.appendChild(li);
+        });
+        g.appendChild(ul);
+      }
+      body.appendChild(g);
+    });
+    if (q && !shown) {
+      var st = el('div', 'state'); st.appendChild(icon('search'));
+      st.appendChild(el('div', null, 'No servers match “' + $('svSearch').value.trim() + '”.'));
+      body.appendChild(st);
+    } else if (!slots.length) {
+      var s2 = el('div', 'state'); s2.appendChild(icon('users'));
+      s2.appendChild(el('div', null, 'No serving schedule yet. Please check back soon!'));
+      body.appendChild(s2);
+    }
+  }
+
+  function svLoading() {
+    var b = $('svBody'); b.textContent = '';
+    for (var i = 0; i < 4; i++) b.appendChild(el('div', 'sk'));
+  }
+  function svFail() {
+    var b = $('svBody'); b.textContent = '';
+    var st = el('div', 'state'); st.appendChild(icon('warn'));
+    st.appendChild(el('div', null, 'Could not load the servers right now.'));
+    var r = el('button', null, 'Try again'); r.type = 'button'; r.addEventListener('click', loadServers);
+    st.appendChild(r); b.appendChild(st);
+  }
+  function loadServers() {
+    svLoading();
+    fetch(API_SERVERS, { headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.success || !j.data || !Array.isArray(j.data.slots)) throw new Error('failed');
+        SV = j.data; serversLoaded = true; svSel = 'all';
+        svChips(); svRender();
+      })
+      .catch(svFail);
+  }
+  $('svSearch').addEventListener('input', function () { if (SV) svRender(); });
+
   load();
+  route(true);
 })();
 </script>
 </body>

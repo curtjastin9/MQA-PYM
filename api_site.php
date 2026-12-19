@@ -59,6 +59,65 @@ $today = date('Y-m-d');
 $cut = static function ($s, $n) { return function_exists('mb_substr') ? mb_substr((string)$s, 0, $n) : substr((string)$s, 0, $n); };
 $hm  = static function ($t) { return ($t === null || $t === '') ? null : substr((string)$t, 0, 5); };
 
+/* =====================================================================================
+   ?action=site_servers  ->  who serves at each Mass (names + role only)
+   ---------------------------------------------------------------------------------
+   Privacy: this is a PUBLIC page. It never returns attendance (present / absent / late),
+   contact details or anything else about a person. Names are shortened to
+   "First name + last initial" unless SITE_SERVERS_NAME_MODE=full is set.
+
+   !! Edit the SQL in $SERVERS_SQL to match the attendance system's own table/column names.
+   It must return: id, first_name, last_name, role (optional), slot_id.
+   ===================================================================================== */
+if (($_GET['action'] ?? '') === 'site_servers') {
+    $nameMode = strtolower((string)(getenv('SITE_SERVERS_NAME_MODE') ?: 'short'));
+    $SERVERS_SQL = "SELECT m.id, m.first_name, m.last_name, m.role, m.slot_id
+                    FROM members m
+                    WHERE m.slot_id IS NOT NULL AND COALESCE(m.is_active, 1) = 1
+                    ORDER BY m.first_name ASC, m.last_name ASC";
+
+    $slots = [];
+    try {
+        $slots = $pdo->query("SELECT id, name, dow, slot_time FROM groups_slots ORDER BY dow ASC, slot_time ASC")->fetchAll();
+    } catch (Throwable $e) { error_log('PYM site servers (slots): ' . $e->getMessage()); }
+
+    $skip = [];
+    try {
+        foreach ($pdo->query("SELECT slot_id, cancel_date FROM slot_cancellations")->fetchAll() as $r)
+            $skip[(int)$r['slot_id'] . '|' . substr((string)$r['cancel_date'], 0, 10)] = true;
+    } catch (Throwable $e) { /* table may not exist: nothing cancelled */ }
+
+    $bySlot = [];
+    try {
+        foreach ($pdo->query($SERVERS_SQL)->fetchAll() as $r) {
+            $first = trim((string)($r['first_name'] ?? '')); $last = trim((string)($r['last_name'] ?? ''));
+            if ($first === '' && $last === '') continue;
+            $nm = ($nameMode === 'full' || $last === '')
+                ? trim("$first $last")
+                : $first . ' ' . (function_exists('mb_substr') ? mb_substr($last, 0, 1) : substr($last, 0, 1)) . '.';
+            $bySlot[(int)$r['slot_id']][] = [
+                'id' => (int)$r['id'], 'name' => $cut($nm, 80), 'role' => $cut($r['role'] ?? '', 40),
+            ];
+        }
+    } catch (Throwable $e) { error_log('PYM site servers (members): ' . $e->getMessage()); }
+
+    $out = [];
+    foreach ($slots as $s) {
+        $next = null;
+        for ($i = 0; $i < 60; $i++) {
+            $ts = strtotime("$today +$i day"); $d = date('Y-m-d', $ts);
+            if ((int)date('w', $ts) === (int)$s['dow'] && !isset($skip[(int)$s['id'] . '|' . $d])) { $next = $d; break; }
+        }
+        $out[] = [
+            'id' => (int)$s['id'], 'name' => $cut($s['name'], 120), 'dow' => (int)$s['dow'],
+            'time' => $hm($s['slot_time']), 'next_date' => $next, 'servers' => $bySlot[(int)$s['id']] ?? [],
+        ];
+    }
+    header('Cache-Control: public, max-age=30, s-maxage=60, stale-while-revalidate=300');
+    site_respond(true, '', ['today' => $today, 'slots' => $out]);
+}
+
+
 /* ---- events (any row of the events table that is today or later) ---- */
 $events = [];
 try {
