@@ -3,6 +3,8 @@
   "builds": [
     { "src": "api_bulk.php", "use": "vercel-php@0.7.3", "config": { "includeFiles": ["*.php", "cacert.pem"] } },
     { "src": "mqap.html", "use": "@vercel/static" },
+    { "src": "about.js", "use": "@vercel/static" },
+    { "src": "about.css", "use": "@vercel/static" },
     { "src": "**/*.png", "use": "@vercel/static" },
     { "src": "**/*.jpg", "use": "@vercel/static" },
     { "src": "**/*.webp", "use": "@vercel/static" },
@@ -13,7 +15,7 @@
     { "src": "/", "dest": "/mqap.html" },
     { "src": "/(mqap|pym|site)/?", "dest": "/mqap.html" },
     { "src": "/api_bulk\\.php", "dest": "/api_bulk.php" },
-    { "src": "/(api_site|db)\\.php", "status": 404, "dest": "/mqap.html" },
+    { "src": "/(api_site|api_about|about_seed|db)\\.php", "status": 404, "dest": "/mqap.html" },
     { "handle": "filesystem" }
   ]
 }
