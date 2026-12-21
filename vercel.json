@@ -15,7 +15,7 @@
     { "src": "/", "dest": "/mqap.html" },
     { "src": "/(mqap|pym|site)/?", "dest": "/mqap.html" },
     { "src": "/api_bulk\\.php", "dest": "/api_bulk.php" },
-    { "src": "/(api_site|api_about|about_seed|db)\\.php", "status": 404, "dest": "/mqap.html" },
+    { "src": "/(api_site|api_about|about_seed|about_seed_tasks|db)\\.php", "status": 404, "dest": "/mqap.html" },
     { "handle": "filesystem" }
   ]
 }

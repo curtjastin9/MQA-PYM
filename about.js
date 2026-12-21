@@ -5,6 +5,7 @@
   var API = 'api_bulk.php?action=';
   var KEY_STORE = 'pymAboutKey';
   var CATS = [
+    { key: 'tasks', title: 'Tasks of PYM', icon: 'i-star', desc: 'Discover what PYM does in the parish, what members do inside the church during Mass, and the role each member plays.' },
     { key: 'part-of-mass', title: 'Part of Mass', icon: 'i-church', desc: 'Understand the different parts of the Holy Mass, their purposes, procedures, and the responsibilities of those participating in the celebration.' },
     { key: 'serve', title: 'Serve', icon: 'i-users', desc: 'Learn about the different serving ministries, their duties, responsibilities, proper procedures, and expectations.' },
     { key: 'memorize', title: 'Things to Memorize', icon: 'i-book', desc: 'Review important Catholic prayers, Mass responses, and information that every PYM member should know and memorize.' }
@@ -93,31 +94,49 @@
 
   /* ---------------------------------------------------------------- content renderer */
   function inline(node, text) {
-    String(text).split(/(\*\*[^*]+\*\*)/).forEach(function (p) {
+    String(text).split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(#about[a-z0-9\-\/]*\))/).forEach(function (p) {
       if (!p) return;
-      if (/^\*\*[^*]+\*\*$/.test(p)) node.appendChild(el('strong', '', p.slice(2, -2))); else node.appendChild(document.createTextNode(p));
+      var l = p.match(/^\[([^\]]+)\]\((#about[a-z0-9\-\/]*)\)$/);
+      if (l) { var a = el('a', 'ab-inl', l[1]); a.href = l[2]; node.appendChild(a); }
+      else if (/^\*\*[^*]+\*\*$/.test(p)) node.appendChild(el('strong', '', p.slice(2, -2))); else node.appendChild(document.createTextNode(p));
     });
   }
   var SPK = /^((?:Priest or Deacon|Priest|Deacon|All|Reader|Minister|Communicant|Commentator|V\.|R\.)(?: \([^)]*\))?:)\s*(.*)$/;
-  function renderContent(src) {
-    var root = el('div', 'ab-body'), cur = null, type = '';
+  var SEC_ICON = [
+    [/purpose|meaning|why|who we are|spirit|called/i, 'i-star'], [/happens|procedure|how|roles?|glance|introductory|liturgy of|communion rite|concluding/i, 'i-clock'],
+    [/priest/i, 'i-cross'], [/server|minister|responsib|congregation|team|others|coordinator|leaders|expect/i, 'i-users'],
+    [/remember|learn|memorize|know/i, 'i-info'], [/reminder|careful|mistake/i, 'i-warn'], [/before|prepare|arrive/i, 'i-clock'],
+    [/after|finish|tidy|thanks|give thanks/i, 'i-check'], [/prayer|complete|response/i, 'i-book'], [/during|church|reverent|conduct|behav/i, 'i-church']
+  ];
+  function secIcon(t) { for (var i = 0; i < SEC_ICON.length; i++) if (SEC_ICON[i][0].test(t)) return SEC_ICON[i][1]; return 'i-book'; }
+  function renderContent(src, toc) {
+    var root = el('div', 'ab-body'), host = root, cur = null, type = '', n = 0;
     String(src || '').replace(/\r/g, '').split('\n').forEach(function (raw) {
       var line = raw.replace(/\s+$/, ''), m;
       if (!line.trim()) { cur = null; type = ''; return; }
-      if ((m = line.match(/^(#{2,3})\s+(.*)$/))) { cur = null; type = ''; var h = el('h' + m[1].length); inline(h, m[2]); root.appendChild(h); return; }
-      if ((m = line.match(/^-\s+(.*)$/))) { if (type !== 'ul') { cur = el('ul'); root.appendChild(cur); type = 'ul'; } var li = el('li'); inline(li, m[1]); cur.appendChild(li); return; }
-      if ((m = line.match(/^\d+\.\s+(.*)$/))) { if (type !== 'ol') { cur = el('ol'); root.appendChild(cur); type = 'ol'; } var l2 = el('li'); inline(l2, m[1]); cur.appendChild(l2); return; }
+      if ((m = line.match(/^##\s+(.*)$/))) {
+        cur = null; type = ''; n++;
+        var sc = el('section', 'ab-sec'); sc.id = 'ab-s' + n;
+        var hd = el('div', 'ab-sec-h'), bub = el('span', 'ab-bub'); bub.appendChild(ic(secIcon(m[1]))); hd.appendChild(bub);
+        var h2 = el('h2'); inline(h2, m[1]); hd.appendChild(h2); sc.appendChild(hd);
+        host = el('div', 'ab-sec-b'); sc.appendChild(host); root.appendChild(sc);
+        if (toc) toc.push({ id: sc.id, text: m[1].replace(/\*\*/g, '') });
+        return;
+      }
+      if ((m = line.match(/^###\s+(.*)$/))) { cur = null; type = ''; var h3 = el('h3'); inline(h3, m[1]); host.appendChild(h3); return; }
+      if ((m = line.match(/^-\s+(.*)$/))) { if (type !== 'ul') { cur = el('ul'); host.appendChild(cur); type = 'ul'; } var li = el('li'); inline(li, m[1]); cur.appendChild(li); return; }
+      if ((m = line.match(/^\d+\.\s+(.*)$/))) { if (type !== 'ol') { cur = el('ol'); host.appendChild(cur); type = 'ol'; } var l2 = el('li'); inline(l2, m[1]); cur.appendChild(l2); return; }
       if ((m = line.match(/^>\s?(.*)$/))) {
-        if (type !== 'q') { cur = el('div', 'ab-prayer'); root.appendChild(cur); type = 'q'; }
+        if (type !== 'q') { cur = el('div', 'ab-prayer'); host.appendChild(cur); type = 'q'; }
         var p = el('p'), s = m[1].match(SPK);
         if (s) { p.appendChild(el('b', 'sp', s[1])); p.appendChild(document.createTextNode(' ')); inline(p, s[2]); } else inline(p, m[1]);
         cur.appendChild(p); return;
       }
       cur = null; type = '';
-      if ((m = line.match(/^!!\s*(.*)$/))) { var n = el('div', 'ab-note'); inline(n, m[1]); root.appendChild(n); return; }
-      if ((m = line.match(/^\?\?\s*(.*)$/))) { var q = el('div', 'ab-tbc'); inline(q, 'To be confirmed by the PYM administrators: ' + m[1]); root.appendChild(q); return; }
+      if ((m = line.match(/^!!\s*(.*)$/))) { var nt = el('div', 'ab-note'); inline(nt, m[1]); host.appendChild(nt); return; }
+      if ((m = line.match(/^\?\?\s*(.*)$/))) { var q = el('div', 'ab-tbc'); inline(q, 'To be confirmed by the PYM administrators: ' + m[1]); host.appendChild(q); return; }
       if ((m = line.match(/^~\s*(.*)$/))) { root.appendChild(el('p', 'ab-src', m[1])); return; }
-      var pp = el('p'); inline(pp, line); root.appendChild(pp);
+      var pp = el('p'); inline(pp, line); host.appendChild(pp);
     });
     return root;
   }
@@ -171,22 +190,45 @@
   function renderHome() {
     var r = root(); r.textContent = '';
     var bar = adminBar(); if (bar) r.appendChild(bar);
-    var panel = el('div', 'ab-panel');
-    var row = el('div', 'ab-search-row');
-    row.appendChild(searchBox('Search all documentation by title or keyword', function (v) { S.q = v; renderResults(res); }));
-    panel.appendChild(row);
+    var panel = el('div', 'ab-panel'), res = el('div', 'ab-results');
+    function upd() { panel.classList.toggle('searching', !!S.q.trim()); renderResults(res); }
+    var hs = $('abHeroSearch'); hs.textContent = '';
+    var sb = searchBox('Search topics, prayers and roles', function (v) { S.q = v; upd(); }); hs.appendChild(sb);
+    var quick = el('div', 'ab-quick'); quick.appendChild(el('span', '', 'Try:'));
+    ['Altar Servers', 'Our Father', 'Gospel', 'Consecration'].forEach(function (w) {
+      var b = el('button', '', w); b.type = 'button';
+      b.addEventListener('click', function () { S.q = w; sb.querySelector('input').value = w; upd(); }); quick.appendChild(b);
+    });
+    hs.appendChild(quick);
+    panel.appendChild(res);
+
     var grid = el('div', 'ab-cats');
-    CATS.forEach(function (c) {
+    CATS.forEach(function (c, i) {
       var a = el('a', 'ab-cat-card'); a.href = '#about/' + c.key;
-      var tile = el('span', 'tile'); tile.appendChild(ic(c.icon)); a.appendChild(tile);
+      var top = el('div', 'ab-cat-top'), tile = el('span', 'tile'); tile.appendChild(ic(c.icon)); top.appendChild(tile);
+      top.appendChild(el('span', 'ab-num', '0' + (i + 1))); a.appendChild(top);
       a.appendChild(el('h2', '', c.title)); a.appendChild(el('p', '', c.desc));
-      var n = count(c.key); a.appendChild(el('span', 'ab-count', n + (n === 1 ? ' published topic' : ' published topics')));
-      var v = el('span', 'ab-view', 'View Documentation '); v.appendChild(ic('i-arrow-right')); a.appendChild(v);
+      var n = count(c.key), ft = el('div', 'ab-cat-ft');
+      ft.appendChild(el('span', 'ab-count', n + (n === 1 ? ' topic' : ' topics')));
+      var v = el('span', 'ab-view', 'View Documentation '); v.appendChild(ic('i-arrow-right')); ft.appendChild(v); a.appendChild(ft);
       grid.appendChild(a);
     });
     panel.appendChild(grid);
-    var res = el('div', 'ab-results'); panel.appendChild(res);
-    r.appendChild(panel); renderResults(res);
+
+    var gs = groupsOf(inCat('part-of-mass'));
+    if (gs.length) {
+      var gl = el('section', 'ab-glance');
+      gl.appendChild(el('h2', '', 'The Mass at a glance'));
+      gl.appendChild(el('p', '', 'The Holy Mass follows five main parts. Tap one to start learning.'));
+      var ol = el('ol');
+      gs.forEach(function (g, i) {
+        var li = el('li'), a = el('a'); a.href = href(g.items[0]);
+        a.appendChild(el('span', 'n', String(i + 1))); a.appendChild(el('b', '', g.name));
+        a.appendChild(el('small', '', g.items.length + ' topics')); li.appendChild(a); ol.appendChild(li);
+      });
+      gl.appendChild(ol); panel.appendChild(gl);
+    }
+    r.appendChild(panel); upd();
   }
 
   function searchBox(ph, onInput) {
@@ -354,6 +396,16 @@
     }
     art.appendChild(tl);
 
+    var toc = [], bodyEl = renderContent(t.content, toc);
+    var words = String(t.content || '').split(/\s+/).length, mins = Math.max(1, Math.round(words / 190));
+    var meta = el('div', 'ab-meta'); meta.appendChild(el('span', '', mins + ' min read')); meta.appendChild(el('span', '', toc.length + ' sections'));
+    art.insertBefore(meta, tl);
+    if (toc.length > 2) {
+      var tc = el('nav', 'ab-toc'); tc.setAttribute('aria-label', 'On this page'); tc.appendChild(el('b', '', 'On this page'));
+      toc.forEach(function (x) { var a = el('a', '', x.text); a.href = '#'; a.addEventListener('click', function (e) { e.preventDefault(); var n = $(x.id); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); tc.appendChild(a); });
+      art.appendChild(tc);
+    }
+
     var imgs = t.images || [];
     if (imgs.length) {
       var g = el('div', 'ab-gallery' + (imgs.length === 1 ? ' one' : '')), lb = [];
@@ -372,7 +424,7 @@
       np.appendChild(btn('sm', 'a-upload', 'Add photos', function () { editor(t); })); art.appendChild(np);
     }
 
-    art.appendChild(renderContent(t.content));
+    art.appendChild(bodyEl);
 
     var list = inCat(t.category), i = list.indexOf(t), pn = el('div', 'ab-pn');
     if (i > 0) { var p = el('a', 'prev'); p.href = href(list[i - 1]); p.appendChild(el('small', '', '← Previous topic')); p.appendChild(el('b', '', list[i - 1].title)); pn.appendChild(p); } else pn.appendChild(el('span'));
@@ -518,7 +570,7 @@
     }
     if (S.cat && !catOf(S.cat)) { S.cat = null; S.slug = null; }
     if (!S.cat) { setHero('About PYM', false); document.title = 'About PYM · MQAP PYM'; renderHome(); }
-    else { setHero(catOf(S.cat).title, true); document.title = catOf(S.cat).title + ' · About PYM · MQAP PYM'; renderDoc(); }
+    else { $('abHeroSearch').textContent = ''; setHero(catOf(S.cat).title, true); document.title = catOf(S.cat).title + ' · About PYM · MQAP PYM'; renderDoc(); }
   }
 
   function show(parts) {

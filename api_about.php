@@ -17,7 +17,7 @@
  */
 require_once __DIR__ . '/db.php';
 
-const ABOUT_CATS = ['part-of-mass', 'serve', 'memorize'];
+const ABOUT_CATS = ['tasks', 'part-of-mass', 'serve', 'memorize'];
 const ABOUT_MAX_IMG_BYTES = 3145728;   // 3 MB (Vercel request limit is 4.5 MB)
 const ABOUT_MAX_IMG_PER_TOPIC = 12;
 const ABOUT_MAX_PIXELS = 8000;
@@ -110,6 +110,23 @@ function about_ensure($pdo) {
     if (!$has) { try { about_schema($pdo); } catch (Throwable $e) { error_log('PYM about schema: ' . $e->getMessage()); throw $e; } }
     $seeded = $pdo->query("SELECT COUNT(*) FROM about_meta WHERE k = 'seeded'")->fetchColumn();
     if ((int)$seeded === 0) about_seed($pdo);
+    // "Tasks of PYM" starter pack (added later): inserted once, also on sites that already had About PYM
+    $pk = $pdo->query("SELECT COUNT(*) FROM about_meta WHERE k = 'seed_tasks'")->fetchColumn();
+    if ((int)$pk === 0) about_seed_pack($pdo, 'seed_tasks', 'about_seed_tasks.php', 'tasks');
+}
+
+function about_seed_pack($pdo, $metaKey, $file, $category) {
+    try { $pdo->prepare("INSERT INTO about_meta (k, v) VALUES (?, ?)")->execute([$metaKey, about_now()]); }
+    catch (Throwable $e) { return; }
+    $q = $pdo->prepare("SELECT COUNT(*) FROM about_topics WHERE category = ?"); $q->execute([$category]);
+    if ((int)$q->fetchColumn() > 0) return;
+    $rows = require __DIR__ . '/' . $file;
+    $ins = $pdo->prepare("INSERT INTO about_topics (category, grp, title, slug, summary, content, photo_hint, sort_order, is_published, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,1,?,?)");
+    $n = (int)$pdo->query("SELECT COALESCE(MAX(sort_order),0) FROM about_topics")->fetchColumn(); $now = about_now();
+    foreach ($rows as $r) {
+        $n += 10;
+        $ins->execute([$r[0], $r[1], $r[2], about_slug($r[2], null, $pdo, 0), $r[3], $r[4], $r[5], $n, $now, $now]);
+    }
 }
 
 function about_seed($pdo) {
